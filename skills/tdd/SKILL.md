@@ -1,6 +1,6 @@
 ---
 name: tdd
-description: "Write a failing test before fixing a bug. Use this whenever you fix a bug that has a cheap local test path, or a regression test is asked for. If no practical test seam exists, use the closest executable regression check instead of building unrelated infrastructure. Before launch, while the code or product is still changing, don't add new unit tests unless the user asks; use a quick executable check instead."
+description: "Write a failing test before fixing a bug. Use this whenever you fix a bug that has a cheap local test path, or a regression test is asked for. If no practical test seam exists, use the closest executable regression check instead of building unrelated infrastructure. Before launch, while the code or product is still changing, don't build out test suites: new non-trivial logic (a branch, a parser, money, security, data writes, a bug fix) gets one small test or an assert-based self-check, and everything else gets a quick executable check."
 ---
 
 # Test first for bug fixes
@@ -23,6 +23,12 @@ Prefer no new test over a bad one: a test of mocks, of current implementation
 strings, of timing or global state, or one that needs broad harness setup,
 expensive infrastructure or unrelated fixture churn. Use the closest executable check instead (a script, a diff of
 outputs) and say so.
+
+Before launch, while the code or product is still changing, the exception to
+"no extra tests" is new non-trivial logic (a branch, a parser, money, security,
+data writes, a bug fix): give it one small test or an assert-based self-check
+that fails when it breaks. One good test, not coverage; skip tests for trivial
+changes.
 
 Never change a test to match a wrong implementation or weaken an existing
 assertion to make it pass. When you report, name the failing-before run and the

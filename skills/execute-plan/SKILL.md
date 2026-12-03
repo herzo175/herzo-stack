@@ -61,8 +61,10 @@ With no users yet, broken changes are cheap and waiting is expensive. CI is
 slow and costs money, so it isn't your test loop. Expect many conflicts and
 fixes, and make each one cheap.
 
-- Run the tests covering your change and a smoke check locally. Don't add new
-  unit tests while the code is still changing; note bugs and fix them in sweeps.
+- Run the tests covering your change and a smoke check locally. Don't build out
+  test suites while the code is still changing: new non-trivial logic (a branch,
+  a parser, money, security, data writes, a bug fix) gets one small test or
+  assert-based self-check, and other bugs get noted and fixed in sweeps.
 - Merge the open branches into one local integration branch, resolve conflicts
   there, review the combined diff, test once, then push and let CI run once.
 - Merge on local checks plus CI's fast checks. Don't hold merges for long

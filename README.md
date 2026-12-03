@@ -7,7 +7,8 @@ working with a person, not alone.
 They're adapted from [obra/superpowers](https://github.com/obra/superpowers),
 [mattpocock/skills](https://github.com/mattpocock/skills), Lauren Tan's
 [pstack](https://github.com/cursor/plugins/tree/main/pstack),
-[addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) and ponytail, keeping
+[addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) and
+[ponytail](https://github.com/DietrichGebert/ponytail), keeping
 what helped and cutting always-on bootstraps, "MUST" triggers and ticket sprawl.
 
 | Skill | What it does | Adapted from |
@@ -20,12 +21,12 @@ what helped and cutting always-on bootstraps, "MUST" triggers and ticket sprawl.
 | `deslop` | Write plainly. | Lauren Tan's pstack `unslop` |
 | `correct` | Make a repeated mistake impossible instead of adding another rule. | Lauren Tan's pstack `correct` |
 | `grill` | Reach a shared understanding of what to build before building it, through short rounds of questions with recommended answers. | mattpocock/skills (skills/productivity/grilling) and obra/superpowers (skills/brainstorming) |
-| `plan` | Design and plan a change before building it: simplify and confirm the design, then a step plan, or a decision map for foggy multi-session efforts. | obra/superpowers (skills/writing-plans), pstack and mattpocock/skills (wayfinder) |
+| `plan` | Design and plan a change before building it: simplify and confirm the design, then a step plan, or a decision map for foggy multi-session efforts. | obra/superpowers (skills/writing-plans), pstack, mattpocock/skills (wayfinder) and ponytail (the reuse ladder) |
 | `execute-plan` | Carry out a plan or long effort to completion, task by task, keeping it moving across turns and wakes without prodding. | obra/superpowers (skills/executing-plans, skills/subagent-driven-development) and cursor/plugins (pstack/skills/principle-sequence-verifiable-units) |
 | `to-tickets` | Split a plan, spec or conversation into end-to-end tickets with blockers, in the issue tracker. | mattpocock/skills (skills/engineering/to-tickets, skills/engineering/to-spec) |
 | `how-why` | Explain how code works and why it was built that way, with file:line references and the commit and PR record. | cursor/plugins (pstack/skills/how, pstack/skills/why) |
 | `blast-radius` | Find what a change could break beyond its diff, and prove the facts its safety rests on. | cursor/plugins (pstack/skills/blast-radius) |
-| `second-opinion` | Get a fresh-context reviewer to try to break a decision, change or claim before it stands. | cursor/plugins (pstack/skills/interrogate) and addyosmani/agent-skills (skills/doubt-driven-development) |
+| `second-opinion` | Get a fresh-context reviewer to try to break a decision, change or claim before it stands. | cursor/plugins (pstack/skills/interrogate), addyosmani/agent-skills (skills/doubt-driven-development) and ponytail (ponytail-review, ponytail-audit) |
 | `handoff` | Write a document a fresh session can continue from. | mattpocock/skills (skills/productivity/handoff) |
 | `prototype` | Build a quick throwaway to answer one design question. | mattpocock/skills (skills/engineering/prototype) |
 
