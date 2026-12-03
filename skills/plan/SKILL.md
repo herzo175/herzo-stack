@@ -1,6 +1,6 @@
 ---
 name: plan
-description: "Plan a change before building it, at the right scale. Use this whenever requirements are agreed and the work touches several files, steps or systems, before editing code, even if the plan seems obvious. Also use it when the destination is clear but the route isn't, or planning would take more than one session (a greenfield project, a large migration, a redesign), instead of writing one big upfront plan."
+description: "Design and plan a change before building it, at the right scale. Use this whenever requirements are agreed and the work touches several files, steps or systems, or the user asks for an architecture, data model, rewrite or plan, before editing code, even if the design seems obvious. Also use it when the destination is clear but the route isn't, or planning would take more than one session (a greenfield project, a large migration, a redesign), instead of writing one big upfront plan."
 ---
 
 # Plan
@@ -24,8 +24,48 @@ deployment constraints that require it. Update all callers directly when that is
 an interface with no consumers does not need a compatibility layer. Before launch, also plan no
 drains, quiet periods, migration rehearsals or safety layers (ledgers, receipts, verifiers,
 readiness flags, approval steps) until a real failure needs one, and make runtime limits
-configurable instead of hard-coded. Plan from the design confirmed in `grill`; if a
-multi-component change has none, settle it there first.
+configurable instead of hard-coded.
+
+## Design first
+
+For anything with more than one component, design it before writing steps or
+code. This is your job, not the user's: simplify it yourself, then bring the
+finished design for confirmation. Simplify first: run every component, entity, table, field, parameter
+and step through this ladder and take the first rung that works.
+
+1. Does it need to exist? Name the requirement it serves, or cut it.
+2. Does the codebase already have it?
+3. Does the platform or standard library do it (scheduler, retries, query
+   planner, indexes, an existing CLI or feed)?
+4. Does an installed dependency do it?
+5. Otherwise, the minimum new code.
+
+Also check the real alternative: compare against what the user would do without
+this (an agent with web search, the incumbent product), and don't frame use
+cases around what the current system happens to have. Prefer generic mechanisms
+(tags with and/or filters) over special concepts, paired and predictable
+parameters (`max_pages` with `page_offset`), one concern per endpoint, and slow
+work split into steps that retry without redoing earlier ones.
+
+Then present one design for the user to confirm, showing each piece rather
+than describing it:
+
+- **Data model and data flow:** entities and their relationships, and a diagram
+  of where data enters, where it's stored, how it's transformed and how it's
+  served.
+- **Components:** each service, worker, job or module, what it owns and how they
+  talk to each other.
+- **User flow:** what the user or their agent does, step by step, and what they
+  get back.
+- **Models:** the domain models, and any ML or LLM models in the flow with what
+  each does and roughly what it costs.
+- **Schemas:** tables with columns and keys, and API or tool signatures with
+  their inputs and outputs.
+
+Use mermaid for flows. List what you cut and why. Wait for the user to confirm
+before writing steps or building; when they change one piece, update every piece it
+touches. For a small change, a short sketch is enough: the goal, the decisions,
+what's out of scope and the open risks.
 
 ## Step plan
 
@@ -73,6 +113,6 @@ destination to Out of scope. One decision per session, then stop.
 - When the map clears, write a step plan (or `to-tickets`) and stop.
 
 Adapted from obra/superpowers (skills/writing-plans), cursor/plugins
-(pstack/skills/principle-sequence-verifiable-units) and mattpocock/skills
-(skills/engineering/wayfinder), with the complaints in https://www.aihero.dev/skills-wayfinder
+(pstack/skills/principle-sequence-verifiable-units), mattpocock/skills
+(skills/engineering/wayfinder) and DietrichGebert/ponytail (the reuse ladder), with the complaints in https://www.aihero.dev/skills-wayfinder
 addressed (MIT; see UPSTREAM_LICENSE).

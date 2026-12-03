@@ -11,7 +11,7 @@ time the user has to ask "status?" or "why'd you stop?", execution has stalled.
 ## Setup
 
 - Don't start a multi-component change until its design (data model and flow,
-  components, user flow, models, schemas) is confirmed; see `grill`.
+  components, user flow, models, schemas) is confirmed; see `plan`.
 - Work on a branch, or in a separate `git worktree` if other work is in progress.
   Requirements win over the plan; resolve material conflicts.
 - Keep a ledger next to the plan: one line per finished task with its commit and
