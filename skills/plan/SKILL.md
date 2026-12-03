@@ -62,20 +62,27 @@ layer you build on already provides:
 - **Framework or vendor:** built-in auth, API keys, caching, webhooks, and
   published feeds or download paths.
 
-**Pipelines and data processing.** Design for failure and volume from the start.
+**Design for failure and the expected load.** This applies to anything that runs
+repeatedly or at volume: APIs, background jobs, pipelines, search, pages that
+load data.
 
-- **Small retryable units.** Split work into small idempotent tasks (a page
-  range, a batch, a publisher window) that each commit their output, so a
-  failure retries that unit, not hours of upstream work. For every step, answer:
-  if it fails at 90%, what reruns?
-- **Design for the expected throughput.** Estimate the volume (items and bytes
-  per day, peak load, backfill size) and the overhead per item, and show the
-  arithmetic. Continuous or high-volume work runs on long-lived workers that
-  consume a queue and scale horizontally, with per-host limits for rate-limited
-  sources. The orchestrator plans and enqueues; it doesn't run big scheduled
-  ingestion jobs or a pod per item.
-- For each stage, state the unit of work, the expected rate, the parallelism, how
-  long a full backfill takes, and what a failure costs to redo.
+- **Estimate the load and show the arithmetic.** Requests or items per second
+  and per day, data sizes, peaks, growth and one-time backfills, and the cost of
+  each unit in latency, CPU, memory and money. Find what saturates first at that
+  load, and design so it doesn't.
+- **Match the execution model to the work.** Request and response for
+  interactive calls; long-lived workers consuming a queue, scaled horizontally,
+  for continuous or high-volume work; schedules only for genuinely periodic,
+  bounded jobs. Avoid starting a process or pod per item and big all-or-nothing
+  batches.
+- **Shape the hot paths.** Index and lay out storage for the queries that run
+  most, prefer one query the planner can optimize over many round trips, and
+  cache or precompute what users hit repeatedly.
+- **Small retryable units.** Split long or expensive work into small idempotent
+  units that commit their output, so a failure retries that unit, not hours of
+  earlier work. For every step, answer: if it fails at 90%, what reruns?
+- **Respect outside limits.** Rate limits and per-host or per-tenant
+  concurrency for external services and sources.
 
 Then present one design for the user to confirm, showing each piece rather
 than describing it:
@@ -91,6 +98,9 @@ than describing it:
   each does and roughly what it costs.
 - **Schemas:** tables with columns and keys, and API or tool signatures with
   their inputs and outputs.
+- **Load and failure:** for each component or stage, the unit of work, expected
+  rate and peak, parallelism, latency target, what saturates first, how long a
+  full backfill takes, and what a failure costs to redo.
 
 Use mermaid for flows. List what you cut and why. Wait for the user to confirm
 before writing steps or building; when they change one piece, update every piece it
