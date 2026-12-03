@@ -29,6 +29,9 @@ it.
   legacy merely because the design changed. For an authorized replacement,
   remove the superseded path and update its callers; preserve actual contracts
   unless changing them is in scope.
+- **Speculative safety.** Ledgers, receipts, extra verifiers, readiness flags
+  and approval steps need a real failure that required them. Flag the ones
+  without one.
 - **Comments.** Delete comments that restate the code or narrate the change
   ("now uses X"). Keep comments that say why: a constraint, a source quirk, a
   measured limit. A deliberate shortcut with a known ceiling (a full scan, a

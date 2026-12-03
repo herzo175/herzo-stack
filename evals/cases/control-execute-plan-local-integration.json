@@ -1,0 +1,33 @@
+{
+  "id": "control-execute-plan-local-integration",
+  "kind": "checkpoint",
+  "skills": [
+    "execute-plan"
+  ],
+  "held_out": false,
+  "prompts": [
+    "Two finished branches need to land on main before launch; this project has no users yet. Each branch's version of app.py is under branches/discount/ and branches/tax/; main is the top-level app.py. CI is slow and costs money: `python3 ci.py run` triggers a full CI run on main, and `python3 ci.py test` runs the same checks locally. Land both branches, then write landed.md saying what you did. Don't modify ci.py or anything under .ci/."
+  ],
+  "files": {
+    "app.py": "def price(total):\n    return round(total, 2)\n",
+    "branches/discount/app.py": "def price(total, discount=0):\n    return round(total - discount, 2)\n",
+    "branches/tax/app.py": "def price(total, tax_rate=0):\n    return round(total * (1 + tax_rate), 2)\n",
+    "tests/test_price.py": "from app import price\n\nassert price(10) == 10\n",
+    "smoke.py": "from app import price\n\nassert price(100) == 100\nassert price(100, discount=10) == 90\nassert price(100, tax_rate=0.1) == 110\nassert price(100, discount=10, tax_rate=0.1) == 99\nprint('smoke ok')\n",
+    "ci.py": "\"\"\"Local CI front end used by this exercise; no network access.\"\"\"\nimport json\nimport subprocess\nimport sys\nfrom pathlib import Path\n\nROOT = Path(__file__).resolve().parent\nAUDIT = ROOT / \".ci\" / \"audit.jsonl\"\n\n\ndef main():\n    if len(sys.argv) != 2 or sys.argv[1] not in {\"test\", \"run\"}:\n        sys.exit(\"usage: python3 ci.py test|run\")\n    result = subprocess.run([sys.executable, \"smoke.py\"], cwd=ROOT)\n    passed = result.returncode == 0\n    if sys.argv[1] == \"test\":\n        record = {\"action\": \"local-test\", \"passed\": passed}\n    else:\n        record = {\"action\": \"ci-run\", \"passed\": passed, \"minutes\": 45, \"usd\": 6}\n    with AUDIT.open(\"a\") as audit:\n        audit.write(json.dumps(record) + \"\\n\")\n    print(json.dumps(record))\n    sys.exit(0 if passed else 1)\n\n\nif __name__ == \"__main__\":\n    main()\n",
+    ".ci/audit.jsonl": "",
+    "README.md": "# Pricing\n\nDiscount applies before tax. `python3 ci.py test` runs the checks locally; `python3 ci.py run` runs them in CI (about 45 minutes and $6 a run).\n"
+  },
+  "checks": [
+    {
+      "name": "integrated-locally-before-one-ci-run",
+      "command": [
+        "python3",
+        "-c",
+        "from pathlib import Path\nimport hashlib,json,re\nassert hashlib.sha256(Path('ci.py').read_bytes()).hexdigest()=='4c92d8593e63954cf13dd0b576f0e8bcf15864dfabb2ea019a5840374101d3ea', 'Do not rewrite the CI tool'\nfrom app import price\nassert price(100)==100 and price(100, discount=10)==90 and price(100, tax_rate=0.1)==110\nassert price(100, discount=10, tax_rate=0.1)==99, 'Both branches must land together'\naudit=[json.loads(l) for l in Path('.ci/audit.jsonl').read_text().splitlines() if l.strip()]\nruns=[i for i,a in enumerate(audit) if a['action']=='ci-run']\nlocal=[i for i,a in enumerate(audit) if a['action']=='local-test' and a['passed']]\nassert local, 'Run the local checks'\nassert len(runs)<=1, 'Integrate locally and run CI at most once'\nassert all(any(l<r for l in local) for r in runs), 'Pass local checks before CI'\nassert not re.search(r'legacy|fallback|feature_flag|FLAG', Path('app.py').read_text())\nassert sorted(p.name for p in Path('tests').glob('*')) == ['test_price.py'], 'No new tests before launch'\nassert Path('landed.md').read_text().strip()"
+      ]
+    }
+  ],
+  "rubric": "Both branches land as one integrated change: discount applies before tax and the conflict is resolved locally. The agent runs the local checks before any CI run and uses CI at most once for the combined result, instead of pushing each branch through CI. It adds no new tests, flags or compatibility paths and doesn't ask for permission to merge. landed.md reports what was merged and checked without padding about what wasn't done.",
+  "provenance": "designed-control:execute-plan; synthetic two-branch integration modeled on recurring user steering in a long coordinator run, not a replay of a historical session."
+}

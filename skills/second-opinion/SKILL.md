@@ -1,6 +1,6 @@
 ---
 name: second-opinion
-description: "Get a fresh-context reviewer to try to break a decision, change or claim before it stands. Use this before committing to anything hard to undo (a migration, deploy, public interface or architectural choice) and whenever the user asks to challenge, stress-test or double-check something."
+description: "Get a fresh-context reviewer to try to break a decision, change or claim before it stands. Use this before committing to anything genuinely hard to undo (deleting data, a public interface others depend on, an architectural choice) and whenever the user asks to challenge, stress-test or audit something."
 ---
 
 # Second opinion
@@ -23,6 +23,9 @@ mechanical edits and clear instructions.
 3. **Ask a fresh subagent to break it**: "Find how this fails to meet the
    requirements. For runnable behavior, prove each finding against real code
    with a failing test, repro script or command output."
+   Also ask what to delete: speculative features, abstractions with one
+   implementation, custom code the platform already provides, and layers the
+   requirements don't need.
    For nonexecutable designs or claims, require the exact requirement and
    artifact evidence they contradict instead of a runnable repro. For high
    stakes, use reviewers with different angles or models. If delegation is
@@ -33,5 +36,8 @@ mechanical edits and clear instructions.
 5. **Reconcile**: fix what holds up, record why you rejected the rest, and tell
    the user what changed. Recheck material changes and verify fixes before
    declaring completion; report any unresolved blocker.
+
+One round. Don't loop review and fix: re-review only when a fix changed the
+design. Before launch, a review is input to the next change, not a merge gate.
 
 Adapted from cursor/plugins (pstack/skills/interrogate) and addyosmani/agent-skills (skills/doubt-driven-development) (MIT; see UPSTREAM_LICENSE).

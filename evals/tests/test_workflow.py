@@ -69,7 +69,7 @@ def test_dispatch_executes_same_corpus_and_skill_comparison(tmp_path, harness):
         cases = load_scenarios(args.cases, args.case, args.include_held_out)
         cases = [case for case in cases if not args.kind or case.kind in args.kind]
         selections.append({case.id for case in shard_cases(cases, *args.shard)})
-        assert len(cases) == 50
+        assert len(cases) == 52
         assert args.repeat == 1
     assert selections[0] == selections[1]
     assert args.runtime == harness

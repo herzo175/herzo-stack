@@ -1,6 +1,6 @@
 ---
 name: blast-radius
-description: "Find what a change could break beyond its diff, and prove the facts its safety rests on. Use this before merging or shipping anything you don't fully trust: shared code, data formats, migrations, config, concurrency or auth, or whenever the user asks what could break."
+description: "Find what a change could break beyond its diff, and prove the facts its safety rests on. Use this before changing data already written, auth, or a contract that deployed clients depend on, or whenever the user asks what could break. Before launch, skip it for ordinary changes and fix forward."
 ---
 
 # Blast radius

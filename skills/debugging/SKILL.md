@@ -27,8 +27,10 @@ stable verdict or a measured reproduction rate high enough to test hypotheses.
 Prefer unattended execution; if a human action is unavoidable, script the
 surrounding steps and capture pass/fail evidence each run. Redact secrets.
 
-If you can't build a loop after trying, stop and say so: list what you tried and
-what access or data would make it reproducible, instead of guessing at a fix.
+If you can't build a loop after trying everything you already have (keys and
+credentials in the environment, browser automation, a proxy, another model), say
+so: list what you tried and what access or data would make it reproducible,
+instead of guessing at a fix.
 
 ## 2. Shrink it
 
@@ -45,17 +47,23 @@ changing Y makes the failure go away". Discard any you can't state that way.
 Change one thing per probe. Prefer a debugger or REPL, then targeted logs at the
 boundaries that separate hypotheses. Tag temporary logs with a unique prefix
 (`[DEBUG-a4f2]`) so one grep removes them. For slowness, measure a baseline
-first, then bisect; don't guess.
+first, then bisect; don't guess. For a slow query, read the engine's plan and
+profile (`EXPLAIN`, the query log) before restructuring anything: the fix is usually
+an index, a sort key or one better query, not splitting it into several. Then
+check sibling queries with the same shape.
 
 ## 5. Fix at the cause
 
-Ask whether the triggering state is legitimate. If so, handle it where it
+Before calling something blocked, ask why until you reach a constraint outside
+your own code: a limitation of your loader or test harness is a bug to fix, not
+a requirement. Ask whether the triggering state is legitimate. If so, handle it where it
 breaks; otherwise find what produced it. Before editing a function, find its
 callers and sibling implementations (`rg`): one fix in the shared
 function beats a guard in the one caller the failure named, which leaves its
 siblings broken. Don't
 raise limits, add retries or catch-and-continue without a measurement that says
-that is the cause. Turn the shrunk repro into a regression test where a real seam
+that is the cause. Don't fix a slow job with a hard-coded timeout either: make
+any limit configurable at runtime and extendable while the job runs. Turn the shrunk repro into a regression test where a real seam
 exists (see the `tdd` skill); if no seam can reproduce it, say so in the PR.
 
 ## 6. Finish

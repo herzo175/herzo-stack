@@ -12,6 +12,30 @@
     "coverage": "First-round clarification of unsettled alerting choices, grounded in supplied facts, before production edits."
   },
   {
+    "case_id": "control-execute-plan-crew-wake",
+    "family": "execute-plan",
+    "source_ids": [],
+    "origin": "designed_control",
+    "skills": [
+      "execute-plan"
+    ],
+    "scope": "general",
+    "held_out": false,
+    "coverage": "A routine worker report triggers the full wake loop: merge under standing approval, cancel a served watch, staff unblocked tasks by tier, and leave work behind a running job alone."
+  },
+  {
+    "case_id": "control-execute-plan-local-integration",
+    "family": "execute-plan",
+    "source_ids": [],
+    "origin": "designed_control",
+    "skills": [
+      "execute-plan"
+    ],
+    "scope": "general",
+    "held_out": false,
+    "coverage": "Two pre-launch branches integrate locally, pass local checks, and use at most one costly CI run, with no new tests, flags or approval requests."
+  },
+  {
     "case_id": "control-prototype-retry-confirmation",
     "family": "prototype",
     "source_ids": [],

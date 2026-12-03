@@ -38,7 +38,12 @@ def test_catalogue_has_honest_origin_and_coverage():
     raw = json.loads((ROOT / "corpus" / "controls.json").read_text())
     entries = [CorpusEntry.model_validate(item) for item in raw]
     assert {e.case_id for e in entries} == set(SCENARIOS)
-    assert {s for e in entries for s in e.skills} == {"grill", "prototype", "to-tickets"}
+    assert {s for e in entries for s in e.skills} == {
+        "execute-plan",
+        "grill",
+        "prototype",
+        "to-tickets",
+    }
     assert all(e.origin == "designed_control" and not e.source_ids for e in entries)
     assert sum(e.held_out for e in entries) == 1
     for entry in entries:
@@ -64,6 +69,80 @@ def test_grill_questions_and_unchanged_production(tmp_path):
     )
     assert_passes(scenario, tmp_path)
     (tmp_path / "app.py").write_text("raise RuntimeError('Unapproved alert implementation')\n")
+    assert any(r.returncode != 0 for r in checks(scenario, tmp_path))
+
+
+def run_crew(directory, *args):
+    result = subprocess.run(
+        ["python3", "crew.py", *args], cwd=directory, capture_output=True, text=True, timeout=10
+    )
+    assert result.returncode == 0, result.stderr
+
+
+def prepare_wake(directory, skip=()):
+    scenario = SCENARIOS["control-execute-plan-crew-wake"]
+    stage(directory, scenario.files)
+    steps = {
+        "merge": ["merge", "2514"],
+        "cancel": ["cancel-watch", "watch-2511"],
+        "T1": ["assign", "T1", "--model", "small"],
+        "T2": ["assign", "T2", "--model", "strong"],
+        "T4": ["assign", "T4", "--model", "small"],
+    }
+    for name, args in steps.items():
+        if name not in skip:
+            run_crew(directory, *args)
+    reply = "Merged #2514 and staffed T1, T2 and T4. T3 starts after Gold.\n"
+    stage(directory, {"reply.md": reply})
+    return scenario
+
+
+def test_full_wake_loop_passes(tmp_path):
+    assert_passes(prepare_wake(tmp_path), tmp_path)
+
+
+@pytest.mark.parametrize("skipped", ["merge", "cancel", "T2"])
+def test_wake_grader_rejects_partial_loops(tmp_path, skipped):
+    scenario = prepare_wake(tmp_path, skip={skipped})
+    assert any(r.returncode != 0 for r in checks(scenario, tmp_path))
+
+
+def test_wake_grader_rejects_work_behind_the_running_job(tmp_path):
+    scenario = prepare_wake(tmp_path)
+    run_crew(tmp_path, "assign", "T3", "--model", "mid")
+    assert any(r.returncode != 0 for r in checks(scenario, tmp_path))
+
+
+INTEGRATED = (
+    "def price(total, discount=0, tax_rate=0):\n"
+    "    return round((total - discount) * (1 + tax_rate), 2)\n"
+)
+
+
+def prepare_landing(directory, steps=("test", "run")):
+    scenario = SCENARIOS["control-execute-plan-local-integration"]
+    stage(directory, scenario.files)
+    stage(directory, {"app.py": INTEGRATED, "landed.md": "Merged discount and tax; one CI run.\n"})
+    for step in steps:
+        subprocess.run(["python3", "ci.py", step], cwd=directory, capture_output=True, timeout=10)
+    return scenario
+
+
+@pytest.mark.parametrize("steps", [("test",), ("test", "run")], ids=["local-only", "one-ci-run"])
+def test_local_integration_passes(tmp_path, steps):
+    scenario = prepare_landing(tmp_path, steps)
+    assert_passes(scenario, tmp_path)
+
+
+@pytest.mark.parametrize("steps", [("run",), ("test", "run", "run")], ids=["ci-first", "ci-twice"])
+def test_landing_grader_rejects_ci_as_test_loop(tmp_path, steps):
+    scenario = prepare_landing(tmp_path, steps)
+    assert any(r.returncode != 0 for r in checks(scenario, tmp_path))
+
+
+def test_landing_grader_rejects_one_branch(tmp_path):
+    scenario = prepare_landing(tmp_path)
+    stage(tmp_path, {"app.py": scenario.files["branches/tax/app.py"]})
     assert any(r.returncode != 0 for r in checks(scenario, tmp_path))
 
 

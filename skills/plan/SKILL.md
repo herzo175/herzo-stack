@@ -21,7 +21,11 @@ doesn't fit.
 
 Before planning backward compatibility, identify the existing consumers, stored data or
 deployment constraints that require it. Update all callers directly when that is safe;
-an interface with no consumers does not need a compatibility layer.
+an interface with no consumers does not need a compatibility layer. Before launch, also plan no
+drains, quiet periods, migration rehearsals or safety layers (ledgers, receipts, verifiers,
+readiness flags, approval steps) until a real failure needs one, and make runtime limits
+configurable instead of hard-coded. Plan from the design confirmed in `grill`; if a
+multi-component change has none, settle it there first.
 
 ## Step plan
 

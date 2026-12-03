@@ -1,6 +1,6 @@
 ---
 name: tdd
-description: "Write a failing test before fixing a bug. Use this whenever you fix a bug that has a cheap local test path, or a regression test is asked for. If no practical test seam exists, use the closest executable regression check instead of building unrelated infrastructure."
+description: "Write a failing test before fixing a bug. Use this whenever you fix a bug that has a cheap local test path, or a regression test is asked for. If no practical test seam exists, use the closest executable regression check instead of building unrelated infrastructure. Before launch, while the code or product is still changing, don't add new unit tests unless the user asks; use a quick executable check instead."
 ---
 
 # Test first for bug fixes

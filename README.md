@@ -1,8 +1,8 @@
 # herzo-stack
 
 Personal agent skills for Claude Code, Codex and other harnesses that read `SKILL.md`
-directories. Each skill is short (a few hundred tokens), has a concrete trigger in its
-description, and assumes an agent working with a person, not alone.
+directories. Each skill has a concrete trigger in its description and assumes an agent
+working with a person, not alone.
 
 They're adapted from [obra/superpowers](https://github.com/obra/superpowers),
 [mattpocock/skills](https://github.com/mattpocock/skills), Lauren Tan's
@@ -21,7 +21,7 @@ what helped and cutting always-on bootstraps, "MUST" triggers and ticket sprawl.
 | `correct` | Make a repeated mistake impossible instead of adding another rule. | Lauren Tan's pstack `correct` |
 | `grill` | Reach a shared understanding of what to build before building it, through short rounds of questions with recommended answers. | mattpocock/skills (skills/productivity/grilling) and obra/superpowers (skills/brainstorming) |
 | `plan` | Plan a change before building it, at the right scale: a step plan, or a decision map for foggy multi-session efforts. | obra/superpowers (skills/writing-plans), pstack and mattpocock/skills (wayfinder) |
-| `execute-plan` | Carry out a written plan task by task, checking each step and recording decisions. | obra/superpowers (skills/executing-plans, skills/subagent-driven-development) and cursor/plugins (pstack/skills/principle-sequence-verifiable-units) |
+| `execute-plan` | Carry out a plan or long effort to completion, task by task, keeping it moving across turns and wakes without prodding. | obra/superpowers (skills/executing-plans, skills/subagent-driven-development) and cursor/plugins (pstack/skills/principle-sequence-verifiable-units) |
 | `to-tickets` | Split a plan, spec or conversation into end-to-end tickets with blockers, in the issue tracker. | mattpocock/skills (skills/engineering/to-tickets, skills/engineering/to-spec) |
 | `how-why` | Explain how code works and why it was built that way, with file:line references and the commit and PR record. | cursor/plugins (pstack/skills/how, pstack/skills/why) |
 | `blast-radius` | Find what a change could break beyond its diff, and prove the facts its safety rests on. | cursor/plugins (pstack/skills/blast-radius) |
@@ -111,7 +111,8 @@ To tell agents these skills exist and to suggest improvements to them, put a sho
   approach first.
 - Quote the description in double quotes: an unquoted `: ` inside it breaks YAML for some
   installers (the `skills` CLI skips the skill).
-- Keep the body under about 800 tokens; put long references in a separate file the body links to.
+- Put the rules agents most often skip near the top of the body: agents sometimes read only the
+  first few dozen lines of a skill.
 - Keep upstream licenses in `UPSTREAM_LICENSE` when adapting someone else's skill.
 - When you add or remove a skill, update `.claude-plugin/plugin.json` (`skills`) and the table
   above, and bump `version` so plugin installs pick it up.
