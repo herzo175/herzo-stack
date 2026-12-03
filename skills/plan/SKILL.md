@@ -47,6 +47,36 @@ cases around what the current system happens to have. Prefer generic mechanisms
 parameters (`max_pages` with `page_offset`), one concern per endpoint, and slow
 work split into steps that retry without redoing earlier ones.
 
+**Native primitives at every layer.** Before writing your own launcher,
+scheduler, retry loop, queue, lock, ledger, cache or auth layer, use what each
+layer you build on already provides:
+
+- **Orchestrator:** jobs, assets, steps, partitions, retry policies, sensors,
+  concurrency limits and its own run launcher.
+- **Queue or broker:** acknowledgements, redelivery, dead-letter queues, delayed
+  retries and consumer prefetch.
+- **Database:** indexes, sort keys, the query planner, transactions, constraints
+  and upserts. Profile with its plan output before restructuring queries.
+- **Cluster or cloud:** autoscaling, spot pools, managed services and plain
+  deployments for long-lived workers.
+- **Framework or vendor:** built-in auth, API keys, caching, webhooks, and
+  published feeds or download paths.
+
+**Pipelines and data processing.** Design for failure and volume from the start.
+
+- **Small retryable units.** Split work into small idempotent tasks (a page
+  range, a batch, a publisher window) that each commit their output, so a
+  failure retries that unit, not hours of upstream work. For every step, answer:
+  if it fails at 90%, what reruns?
+- **Design for the expected throughput.** Estimate the volume (items and bytes
+  per day, peak load, backfill size) and the overhead per item, and show the
+  arithmetic. Continuous or high-volume work runs on long-lived workers that
+  consume a queue and scale horizontally, with per-host limits for rate-limited
+  sources. The orchestrator plans and enqueues; it doesn't run big scheduled
+  ingestion jobs or a pod per item.
+- For each stage, state the unit of work, the expected rate, the parallelism, how
+  long a full backfill takes, and what a failure costs to redo.
+
 Then present one design for the user to confirm, showing each piece rather
 than describing it:
 
