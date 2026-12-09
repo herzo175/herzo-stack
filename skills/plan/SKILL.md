@@ -14,6 +14,21 @@ description: "Design and plan a change before building it, at the right scale. U
 
 If unsure, start a map: if charting finds nothing foggy, switch to a step plan.
 
+## Slice for time to value
+
+Plan the shortest path to something a customer or user can actually use, then widen it.
+
+- Name the first useful outcome in the user's terms and build it as a vertical slice: one narrow
+  real case through every layer it needs, deployed and checked the way the user will use it.
+  Breadth, scale and polish come in later slices.
+- Order work by time to that first result. Research, infrastructure, CI, docs and cleanup go in
+  only where they unblock it; batch the rest.
+- Every target number needs a reason the user would recognize (a latency they feel, a cost cap, a
+  publisher's own count). Don't invent thresholds, gates or scores to optimize. Take a baseline,
+  ship the slice, and optimize when a real number blocks a user.
+- When the plan grows past one slice (a framework, harness, oracle or ledger before the first
+  real result), cut it back to the smallest path and list the rest as later slices.
+
 Either way, first read the code the change touches and its repository instructions. For any new
 mechanism (infrastructure, auth or tokens, an integration, scheduling, retries, caching), find the
 standard approach and existing tools with `research`, and plan that unless you can say why it
@@ -118,6 +133,8 @@ what's out of scope and the open risks.
 4. Add a header: the goal in one sentence, the approach in two or three, a link to the source
    requirements, their constraints, and risks no check covers. For tasks that exchange calls or
    data, name their interfaces and check names, types and exact values agree.
+
+The first tasks deliver the first useful outcome end to end; later tasks widen it.
 
 Save it where the user wants (default `docs/plans/YYYY-MM-DD-<name>.md`, or scratch), with
 checkboxes. Check every requirement maps to a task and no task does unrequested work.

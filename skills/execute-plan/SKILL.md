@@ -37,6 +37,14 @@ yourself and report afterwards. Small, reversible spend is your call. Ask only
 about deleting data you can't recreate, a large new recurring cost, or a
 direction with no sensible default, once, with your default.
 
+Progress means the next user-visible outcome works. Watches, PR counts, prepared
+handoffs, green fixtures and local measurements aren't outcomes. When a task
+grows into machinery its slice didn't need, or chases a number nobody asked
+for, stop, cut back to the smallest path to the result, and note the rest.
+Before treating behavior as a bug, check the documented contract and the
+user's decisions. An experiment answers one decision with the smallest
+existing operation; record the result, a miss included, and move on.
+
 Every wake (user message, subagent report, CI result, timer, automation) runs
 this loop before you reply or end the turn:
 
@@ -73,7 +81,8 @@ fixes, and make each one cheap.
 
 ## Finish
 
-A slice that works on fixtures isn't done when the goal is the real thing at its
+Operator steps (deploy, rebuild, live check) are part of the slice, not a
+follow-up. A slice that works on fixtures isn't done when the goal is the real thing at its
 real breadth. Get one fresh-context review of the whole branch against the plan
 (`second-opinion`). Report what you did and what's running, not what you didn't
 do ("nothing was deployed", "bounded"). Answer the user's question first. When

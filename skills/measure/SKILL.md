@@ -47,6 +47,10 @@ still needs a full comparison.
 7. **Did the work happen?** Confirm the rows were written, the bytes were read and
    lazy code (generators, unawaited calls) actually ran inside the timed region.
 
+Measure what the user would notice. A threshold with no user-facing reason
+(an arbitrary latency gate, a count nobody asked for) isn't a goal; don't
+block useful work on it.
+
 ## Report performance results
 
 Lead with the verdict: better, worse, no measurable difference or inconclusive.

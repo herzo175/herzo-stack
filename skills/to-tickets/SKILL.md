@@ -10,7 +10,7 @@ Turn work into tickets that each deliver something end to end.
 1. Gather the plan, spec or conversation. If given an issue or file, read all of
    it, including comments.
 2. Read the code it touches. Look for refactoring that would make the rest easy;
-   that becomes the first ticket.
+   it becomes the first ticket only if it shortens the path to the first slice.
 3. Draft vertical slices: each ticket cuts a narrow but complete path through
    every layer it needs (schema, logic, interface, tests), can be verified on its
    own, and fits in one fresh session. One mechanical change across the whole
@@ -18,6 +18,8 @@ Turn work into tickets that each deliver something end to end.
    expand compatibly, migrate callers in checked batches, then contract; wire
    those blockers. If batches cannot stay green alone, use an integration branch
    and a final integrate-and-verify ticket.
+   Order them by time to value: the first ticket delivers the smallest outcome a
+   user can use; later tickets widen breadth and scale.
 4. Give each ticket its blockers: the tickets that must land first.
 5. Show the breakdown as a numbered list (title, blocked by, what it delivers)
    and ask whether the size and blockers are right. Iterate until the user
