@@ -81,7 +81,9 @@ fixes, and make each one cheap.
 
 ## Finish
 
-Operator steps (deploy, rebuild, live check) are part of the slice, not a
+A bug fix is done when its reproduction on the source data failed before the
+fix and passes after it (see `debugging`). Operator steps (deploy, rebuild,
+live check) are part of the slice, not a
 follow-up. A slice that works on fixtures isn't done when the goal is the real thing at its
 real breadth. Get one fresh-context review of the whole branch against the plan
 (`second-opinion`). Report what you did and what's running, not what you didn't

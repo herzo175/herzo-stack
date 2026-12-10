@@ -1,6 +1,6 @@
 ---
 name: debugging
-description: "Find the cause of a bug with a reproducing loop before changing code. Use this whenever a test fails, a command or pipeline errors, output is wrong, something is flaky or slow, or a fix didn't work, even if the cause looks obvious. Don't patch symptoms, raise limits or add retries before running it."
+description: "Find the cause of a bug with a reproducing loop before changing code. Use this whenever a test fails, a command or pipeline errors, output is wrong, something is flaky or slow, or a fix didn't work, even if the cause looks obvious. Reproduce it on the source data first and show the fix turns that reproduction green before announcing or shipping it. Don't patch symptoms, raise limits or add retries before running it."
 ---
 
 # Debugging
@@ -10,8 +10,11 @@ theory before you can reproduce the failure is the main way debugging goes wrong
 
 ## 1. Build a loop that goes red
 
-Get one command that reproduces the exact symptom, and run it. In rough order of
-preference:
+Get one command that reproduces the exact symptom on the source data, and run it.
+Use the real input that failed: the record, file, payload, query or publisher
+bytes from the report or the logs (a copy, read-only access or a captured
+sample). A fixture you write from your theory only confirms the theory; shrink
+the real input instead. In rough order of preference:
 
 1. A failing test at the seam that reaches the bug.
 2. A CLI or script run on a fixture input, diffed against known-good output.
@@ -68,10 +71,16 @@ exists (see the `tdd` skill); if no seam can reproduce it, say so in the PR.
 
 ## 6. Finish
 
-- Re-run the original loop: it passes.
+- Re-run the original loop on the same source data: it failed before the fix
+  and passes after. Report both results, with the command.
 - The regression test passes, or its absence is explained.
 - `grep` the debug prefix: no temporary logs remain.
 - The commit or PR states which hypothesis was the cause.
+
+Don't announce, merge or deploy a fix you haven't run against that
+reproduction. A plausible code change isn't a fix. If you couldn't reproduce
+the failure, call the change unverified and say what data or access would
+check it.
 
 Adapted from Matt Pocock's `diagnosing-bugs` and Lauren Tan's pstack
 `principle-fix-root-causes`, and the `ponytail` skill (MIT; see UPSTREAM_LICENSE).
