@@ -22,7 +22,7 @@ Recommended: <answer>, because <one-line reason it matters>
 Keep each question that short. Long questions tire the user and hide why you're asking.
 
 Facts are your job, not the user's. If a question needs a fact from the code,
-docs or environment, look it up first (or send a subagent) instead of asking.
+docs or environment, send a subagent to look it up instead of asking.
 
 After each round, recompute the frontier and ask the next. Don't ask a question
 whose answer depends on an unanswered one.

@@ -1,12 +1,22 @@
 ---
 name: debugging
-description: "Find the cause of a bug with a reproducing loop before changing code. Use this whenever a test fails, a command or pipeline errors, output is wrong, something is flaky or slow, or a fix didn't work, even if the cause looks obvious. Reproduce it on the source data first and show the fix turns that reproduction green before announcing or shipping it. Don't patch symptoms, raise limits or add retries before running it."
+description: "Find the cause of a bug with a reproducing loop before changing code. Use this whenever a test fails, a command or pipeline errors, output is wrong, something is flaky or slow, or a fix didn't work, even if the cause looks obvious. Reproduce it on the source data first and show the fix turns that reproduction green before announcing or shipping it. Run the investigation in a fresh-context subagent. Don't patch symptoms, raise limits or add retries before running it."
 ---
 
 # Debugging
 
 Find the cause with a feedback loop, then fix it there. Reading code to build a
 theory before you can reproduce the failure is the main way debugging goes wrong.
+
+## Investigate in a subagent
+
+Run the investigation (steps 1 to 4) in a subagent with a fresh context window,
+not in your own. Give it the symptom, where the failing source data lives, what
+you already know or ruled out, and the access it needs. Ask for the red loop
+command, the confirmed cause with the probe that proved it, the hypotheses it
+rejected and a proposed fix. Keep working on other tasks while it runs. It can
+make the fix too; either way, re-run its loop yourself before accepting the
+result (step 6). If you can't start a subagent, investigate directly and say so.
 
 ## 1. Build a loop that goes red
 

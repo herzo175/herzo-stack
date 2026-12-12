@@ -5,12 +5,15 @@ description: "Explain how code works and why it was built that way, with file:li
 
 # How and why
 
+Do the digging for both questions in a read-only subagent with a fresh context
+window, then check its `file:line` references and quotes before presenting them.
+If you can't start a subagent, explore directly and say so.
+
 ## How does it work
 
 Explore the code and explain it so an engineer new to this area leaves with a
 working model: the entry points, the main flow with `file:line` references, the
-data it owns, and what calls it. For a big area, send a read-only subagent to
-explore and present its explanation. State your interpretation if the question
+data it owns, and what calls it. State your interpretation if the question
 is ambiguous; the user can redirect.
 
 For "where should this live": name the module that owns the related state or

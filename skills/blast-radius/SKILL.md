@@ -14,6 +14,10 @@ Read the diff and identify the one or two facts that clear most of the risk.
 Check them against installed dependency versions and local patches; trace
 lifecycle ordering and external contracts.
 
+Hand the hunt and the proofs to a subagent with a fresh context window: give it
+the diff and the facts to prove, then check what it ran. If you can't start a
+subagent, do it directly and say so.
+
 ## How sure are you
 
 For each fact the change's safety depends on, get it as far down this list as is

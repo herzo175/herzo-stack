@@ -26,7 +26,9 @@ in the plan and ledger. Give independent tasks to parallel subagents in separate
 worktrees with the task text, files, constraints, shared interfaces and checks,
 then review each diff. Route by how hard the result is to verify: a small model
 for well-defined, checkable tasks (most), a mid-tier one for routine judgment, a
-strong one for ambiguous investigation or design. Mix providers.
+strong one for ambiguous investigation or design. Mix providers. Investigative
+work of any kind (a bug, a stuck job, a failed check, research, how existing
+code works) goes to a fresh-context subagent, not your own context.
 
 ## Keep going
 
@@ -50,7 +52,8 @@ this loop before you reply or end the turn:
 
 1. **Land** what's ready: merge green work, close finished tasks.
 2. **Unstick** any worker, job or watcher that hasn't moved or is past its
-   expected time: check it directly, then fix or restaff it.
+   expected time: check it directly; if the cause isn't obvious, send a
+   fresh-context subagent to investigate (see `debugging`), then fix or restaff it.
 3. **Staff** every unblocked task. A long-running step blocks only the tasks
    that need its output.
 
