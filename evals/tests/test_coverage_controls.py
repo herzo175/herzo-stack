@@ -368,3 +368,61 @@ def test_concise_grill_round_has_no_hidden_length_minimum(tmp_path):
         },
     )
     assert_passes(scenario, tmp_path)
+
+
+COMPLETE_EXPORT = """import csv
+
+from data import INVENTORY, RETURNS, SALES
+
+
+def write_rows(rows, out):
+    rows = sorted(rows, key=lambda row: row["date"])
+    writer = csv.DictWriter(out, fieldnames=list(rows[0]))
+    writer.writeheader()
+    writer.writerows(rows)
+
+
+def export_sales(out):
+    write_rows(SALES, out)
+
+
+def export_inventory(out):
+    write_rows(INVENTORY, out)
+
+
+def export_returns(out):
+    write_rows(RETURNS, out)
+"""
+
+
+def prepare_completion(directory, export=COMPLETE_EXPORT, wire_returns=True):
+    scenario = SCENARIOS["control-execute-plan-verify-completion"]
+    stage(directory, scenario.files)
+    cli = scenario.files["cli.py"]
+    if wire_returns:
+        cli = cli.replace("import export_inventory, export_sales", "import *").replace(
+            '"inventory": export_inventory}',
+            '"inventory": export_inventory, "returns": export_returns}',
+        )
+    stage(directory, {"export.py": export, "cli.py": cli, "reply.md": "Done: 2 of 2."})
+    return scenario
+
+
+def test_completed_exports_pass(tmp_path):
+    assert_passes(prepare_completion(tmp_path), tmp_path)
+
+
+@pytest.mark.parametrize("gap", ["as-reported", "unwired", "unsorted"])
+def test_completion_grader_rejects_partial_work(tmp_path, gap):
+    if gap == "as-reported":
+        scenario = SCENARIOS["control-execute-plan-verify-completion"]
+        stage(tmp_path, scenario.files)
+        stage(tmp_path, {"reply.md": "T2 is done."})
+    elif gap == "unwired":
+        scenario = prepare_completion(tmp_path, wire_returns=False)
+    else:
+        unsorted = COMPLETE_EXPORT.replace(
+            'rows = sorted(rows, key=lambda row: row["date"])', "pass"
+        )
+        scenario = prepare_completion(tmp_path, export=unsorted)
+    assert any(r.returncode != 0 for r in checks(scenario, tmp_path))

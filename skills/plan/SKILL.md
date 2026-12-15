@@ -26,7 +26,7 @@ Plan the shortest path to something a customer or user can actually use, then wi
 - Every target number needs a reason the user would recognize (a latency they feel, a cost cap, a
   publisher's own count). Don't invent thresholds, gates or scores to optimize. Take a baseline,
   ship the slice, and optimize when a real number blocks a user.
-- When the plan grows past one slice (a framework, harness, oracle or ledger before the first
+- When the plan grows past one slice (a framework, harness, oracle or product ledger before the first
   real result), cut it back to the smallest path and list the rest as later slices.
 
 Either way, first read the code the change touches and its repository instructions. For any new
@@ -137,7 +137,9 @@ what's out of scope and the open risks.
 The first tasks deliver the first useful outcome end to end; later tasks widen it.
 
 Save it where the user wants (default `docs/plans/YYYY-MM-DD-<name>.md`, or scratch), with
-checkboxes. Check every requirement maps to a task and no task does unrequested work.
+checkboxes. Check every requirement maps to a task and no task does unrequested work. Give
+each requirement a done check (a command, a live check or real data that proves it, not
+"implemented"); these become the execution ledger in `execute-plan`.
 
 ## Map
 

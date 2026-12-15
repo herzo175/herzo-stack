@@ -1,6 +1,6 @@
 ---
 name: execute-plan
-description: "Carry out a plan or long effort to completion, task by task, without the user having to prod it. Use this whenever you have a plan (from plan or the user) and are about to implement it, coordinate subagents or a crew, wait on CI, a deploy or a long job, or wake on a report, timer or automation while work remains, even if nothing new needs the user."
+description: "Carry out a plan or long effort to completion, task by task, without the user having to prod it. Use this whenever you have a plan (from plan or the user) and are about to implement it, coordinate subagents or a crew, wait on CI, a deploy or a long job, or wake on a report, timer or automation while work remains, even if nothing new needs the user. Don't call the effort done until a fresh-context audit matches every user request to evidence."
 ---
 
 # Execute a plan
@@ -14,17 +14,22 @@ time the user has to ask "status?" or "why'd you stop?", execution has stalled.
   components, user flow, models, schemas) is confirmed; see `plan`.
 - Work on a branch, or in a separate `git worktree` if other work is in progress.
   Requirements win over the plan; resolve material conflicts.
-- Keep a ledger next to the plan: one line per finished task with its commit and
-  check result, and one per decision the plan didn't make (`Ruling: <decision>.
-  Why: <reason>. If wrong: <cost>`). After compaction, reconcile it with git and
-  resume unfinished work.
+- Keep an execution ledger next to the plan; on a crew, the open issues are the
+  ledger. List every request the user makes, later asks and corrections
+  included, each with the check that shows it's done. An item leaves the ledger only when it's
+  done with evidence (the command and its output, the commit, the live check) or
+  the user drops it. Don't defer or drop work on your own: deferred work keeps an
+  owner and a trigger. Also log each decision the plan didn't make (`Ruling:
+  <decision>. Why: <reason>. If wrong: <cost>`). After compaction, reconcile the
+  ledger with git and resume unfinished work.
 
 ## Per task
 
 Re-read the task and its checks, do the steps, commit naming the task, tick it
-in the plan and ledger. Give independent tasks to parallel subagents in separate
-worktrees with the task text, files, constraints, shared interfaces and checks,
-then review each diff. Route by how hard the result is to verify: a small model
+in the plan. Give independent tasks to parallel subagents in separate
+worktrees with the task text, files, constraints, shared interfaces and checks.
+A worker's "done" is a claim: read its diff and re-run the task's check yourself
+before ticking it. Route by how hard the result is to verify: a small model
 for well-defined, checkable tasks (most), a mid-tier one for routine judgment, a
 strong one for ambiguous investigation or design. Mix providers. Investigative
 work of any kind (a bug, a stuck job, a failed check, research, how existing
@@ -42,7 +47,8 @@ direction with no sensible default, once, with your default.
 Progress means the next user-visible outcome works. Watches, PR counts, prepared
 handoffs, green fixtures and local measurements aren't outcomes. When a task
 grows into machinery its slice didn't need, or chases a number nobody asked
-for, stop, cut back to the smallest path to the result, and note the rest.
+for, stop, cut back to the smallest path to the result, and drop the rest. If
+the user asked for it, it stays on the ledger with an owner and a trigger.
 Before treating behavior as a bug, check the documented contract and the
 user's decisions. An experiment answers one decision with the smallest
 existing operation; record the result, a miss included, and move on.
@@ -50,12 +56,15 @@ existing operation; record the result, a miss included, and move on.
 Every wake (user message, subagent report, CI result, timer, automation) runs
 this loop before you reply or end the turn:
 
-1. **Land** what's ready: merge green work, close finished tasks.
+1. **Land** what's ready: merge green work, close tasks whose check you re-ran.
 2. **Unstick** any worker, job or watcher that hasn't moved or is past its
    expected time: check it directly; if the cause isn't obvious, send a
    fresh-context subagent to investigate (see `debugging`), then fix or restaff it.
-3. **Staff** every unblocked task. A long-running step blocks only the tasks
-   that need its output.
+3. **Staff** every unblocked task and every open ledger request without an
+   owner. A long-running step blocks only the tasks that need its output.
+
+Report progress as "done: X of N" user requests, naming each open one and its
+owner.
 
 End a turn only when every unblocked task has an owner and a timer or callback
 will wake you, or the next step needs something only the user can give. "No new
@@ -86,11 +95,19 @@ fixes, and make each one cheap.
 
 A bug fix is done when its reproduction on the source data failed before the
 fix and passes after it (see `debugging`). Operator steps (deploy, rebuild,
-live check) are part of the slice, not a
-follow-up. A slice that works on fixtures isn't done when the goal is the real thing at its
-real breadth. Get one fresh-context review of the whole branch against the plan
-(`second-opinion`). Report what you did and what's running, not what you didn't
-do ("nothing was deployed", "bounded"). Answer the user's question first. When
+live check) are part of the slice, not a follow-up. A slice that works on
+fixtures isn't done when the goal is the real thing at its real breadth.
+
+Before you call the effort or a milestone done, have a fresh-context subagent
+audit the ledger against the real state, not the reports: each request has its
+evidence; the changed code has no stubs, TODOs, `NotImplementedError` or
+placeholder values; new code is reachable from a real entry point; config and
+flags are on where the slice needs them; it's deployed if the slice includes
+deploying; and it covers the real breadth (all N sources, not the pilot). Fold
+in the branch review against the plan (`second-opinion`). The audit gates the word
+"done", not merging or deploying. Every gap becomes a task you staff in the same
+turn. Report what you did and what's running, not what you chose not to do
+("nothing was deployed", "bounded"). Answer the user's question first. When
 the user corrects a rule, edit the instruction file so the old rule is gone;
 don't leave "no permission for X" notes that later read as prohibitions.
 

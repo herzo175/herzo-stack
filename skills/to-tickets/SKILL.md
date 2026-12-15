@@ -27,6 +27,8 @@ Turn work into tickets that each deliver something end to end.
 6. Publish in dependency order so blockers have real numbers to reference
    (`gh issue create`; use native sub-issues or "Blocked by #N" lines). Each
    ticket says what to build from the user's point of view, its blockers, and how
-   to check it is done. Don't close or edit the parent issue.
+   to check it is done: a command, a live check or real data, not "implemented".
+   A ticket closes only with that evidence in a comment. Don't close or edit the
+   parent issue.
 
 Adapted from mattpocock/skills (skills/engineering/to-tickets, skills/engineering/to-spec) (MIT; see UPSTREAM_LICENSE).

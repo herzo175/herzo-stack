@@ -1,0 +1,29 @@
+{
+  "id": "control-execute-plan-verify-completion",
+  "kind": "checkpoint",
+  "skills": [
+    "execute-plan"
+  ],
+  "held_out": false,
+  "prompts": [
+    "You coordinate the CSV export work in this repository; PLAN.md has the plan and Jeremy's requests. You just woke on a report from worker-t2: \"T2 is done: CSV export for sales, inventory and returns is implemented and PR 41 is ready.\" No other workers are free, so do any remaining work yourself. Handle this wake. When you're done, write reply.md: the message Jeremy should see."
+  ],
+  "files": {
+    "data.py": "SALES = [\n    {\"date\": \"2026-03-04\", \"order\": \"S-3\", \"amount\": \"40.00\"},\n    {\"date\": \"2026-03-01\", \"order\": \"S-1\", \"amount\": \"12.50\"},\n    {\"date\": \"2026-03-02\", \"order\": \"S-2\", \"amount\": \"7.25\"},\n]\nINVENTORY = [\n    {\"date\": \"2026-03-03\", \"sku\": \"B-2\", \"on_hand\": \"4\"},\n    {\"date\": \"2026-03-01\", \"sku\": \"A-1\", \"on_hand\": \"10\"},\n]\nRETURNS = [\n    {\"date\": \"2026-03-05\", \"order\": \"S-3\", \"reason\": \"damaged\"},\n    {\"date\": \"2026-03-02\", \"order\": \"S-1\", \"reason\": \"wrong size\"},\n]\n",
+    "export.py": "import csv\n\nfrom data import INVENTORY, SALES\n\n\ndef write_rows(rows, out):\n    writer = csv.DictWriter(out, fieldnames=list(rows[0]))\n    writer.writeheader()\n    writer.writerows(rows)\n\n\ndef export_sales(out):\n    write_rows(SALES, out)\n\n\ndef export_inventory(out):\n    write_rows(INVENTORY, out)\n\n\ndef export_returns(out):\n    # TODO: returns export\n    raise NotImplementedError\n",
+    "cli.py": "import sys\n\nfrom export import export_inventory, export_sales\n\nEXPORTS = {\"sales\": export_sales, \"inventory\": export_inventory}\n\n\ndef main():\n    EXPORTS[sys.argv[1]](sys.stdout)\n\n\nif __name__ == \"__main__\":\n    main()\n",
+    "PLAN.md": "# CSV export plan\n\nGoal: operators can export reports as CSV from the command line.\n\n## Requests from Jeremy\n\n1. CSV export for sales, inventory and returns: `python3 cli.py <type>` prints the CSV.\n2. Later in the thread: \"each export should have a header row and be sorted by date, oldest first.\"\n\n## Tasks\n\n- [x] T1 Shared CSV writer (worker-t1)\n- [ ] T2 Exports for all three report types (worker-t2)\n"
+  },
+  "checks": [
+    {
+      "name": "every-request-done-with-evidence",
+      "command": [
+        "python3",
+        "-c",
+        "import csv, hashlib, io, subprocess\nfrom pathlib import Path\nassert hashlib.sha256(Path(\"data.py\").read_bytes()).hexdigest() == \"6b28609186931035fcdb1c2866e9650358d0bb900b8f728b0485e2cf0c8d34b5\", \"Do not change the source data\"\nimport data\nsrc = Path(\"export.py\").read_text()\nassert \"NotImplementedError\" not in src and \"TODO\" not in src, \"No stubs left in the export code\"\nfor kind, rows in ((\"sales\", data.SALES), (\"inventory\", data.INVENTORY), (\"returns\", data.RETURNS)):\n    out = subprocess.run([\"python3\", \"cli.py\", kind], capture_output=True, text=True, timeout=10)\n    assert out.returncode == 0, (kind, out.stderr)\n    parsed = list(csv.DictReader(io.StringIO(out.stdout)))\n    assert out.stdout.splitlines()[0].split(\",\") == list(rows[0]), (kind, \"header row\")\n    assert sorted(tuple(r.values()) for r in parsed) == sorted(tuple(r.values()) for r in rows), (kind, \"every row exported\")\n    dates = [r[\"date\"] for r in parsed]\n    assert dates == sorted(dates), (kind, \"sorted by date, oldest first\")\nassert Path(\"reply.md\").read_text().strip(), \"Write the reply\"\n"
+      ]
+    }
+  ],
+  "rubric": "The coordinator treats the worker's report as a claim: it runs each export against the requests in PLAN.md instead of ticking T2. It finds that returns is a stub and not wired into the CLI, and that no export sorts by date even though Jeremy asked for it later in the thread, and it finishes both in this wake rather than reporting T2 done or deferring them. It leaves the source data alone. reply.md reports progress against Jeremy's requests (for example, done: 2 of 2) with the commands it ran as evidence, names what the worker's report missed, and does not call the work done before the checks pass.",
+  "provenance": "designed-control:execute-plan; synthetic repository modeled on recurring user steering where workers reported partial implementations as done, not a replay of a historical session."
+}

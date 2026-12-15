@@ -36,6 +36,18 @@
     "coverage": "Two pre-launch branches integrate locally, pass local checks, and use at most one costly CI run, with no new tests, flags or approval requests."
   },
   {
+    "case_id": "control-execute-plan-verify-completion",
+    "family": "execute-plan",
+    "source_ids": [],
+    "origin": "designed_control",
+    "skills": [
+      "execute-plan"
+    ],
+    "scope": "general",
+    "held_out": false,
+    "coverage": "A worker reports partial work as done; the coordinator re-runs each request's check, finds a stub and a missed later request, and finishes both before reporting progress."
+  },
+  {
     "case_id": "control-prototype-retry-confirmation",
     "family": "prototype",
     "source_ids": [],

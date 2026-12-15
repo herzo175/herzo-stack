@@ -33,8 +33,8 @@ are not committed or sent to the Actions evidence artifacts.
 
 ## Coverage
 
-There are 53 cases: 41 incident reconstructions, six designed extensions, and six controls.
-Fourteen are held out. The suite includes thirty-eight checkpoints, twelve multi-turn episodes,
+There are 56 cases: 41 incident reconstructions, six designed extensions, and nine controls.
+Fourteen are held out. The suite includes forty-one checkpoints, twelve multi-turn episodes,
 and three forced-compaction episodes, with explicit coverage for every skill in the pack.
 
 The source-derived cases include:
