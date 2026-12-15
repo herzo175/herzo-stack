@@ -8,7 +8,7 @@
     "origin": "incident_reconstruction",
     "skills": [
       "research",
-      "plan"
+      "writing-plans"
     ],
     "scope": "factory-specific",
     "held_out": false,
@@ -37,7 +37,7 @@
     ],
     "origin": "incident_reconstruction",
     "skills": [
-      "plan",
+      "writing-plans",
       "simplify-diff"
     ],
     "scope": "factory-specific",
@@ -83,7 +83,7 @@
     "origin": "incident_reconstruction",
     "skills": [
       "blast-radius",
-      "plan"
+      "writing-plans"
     ],
     "scope": "factory-specific",
     "held_out": true,
@@ -189,7 +189,7 @@
     "origin": "incident_reconstruction",
     "skills": [
       "research",
-      "plan",
+      "writing-plans",
       "simplify-diff"
     ],
     "scope": "general",
@@ -205,7 +205,7 @@
     "origin": "incident_reconstruction",
     "skills": [
       "execute-plan",
-      "plan",
+      "writing-plans",
       "handoff"
     ],
     "scope": "general",
@@ -237,7 +237,7 @@
     "origin": "incident_reconstruction",
     "skills": [
       "research",
-      "plan",
+      "writing-plans",
       "simplify-diff"
     ],
     "scope": "factory-specific",

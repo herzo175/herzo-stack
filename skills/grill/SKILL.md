@@ -29,6 +29,6 @@ whose answer depends on an unanswered one.
 
 When the frontier is empty, write a short sketch: the goal, the decisions made,
 what is out of scope and the open risks. Wait for the user to confirm it. Then
-use `plan` to design and plan the work, or `to-tickets` to split it.
+use `writing-plans` to design and plan the work, or `to-tickets` to split it.
 
 Adapted from mattpocock/skills (skills/productivity/grilling) and obra/superpowers (skills/brainstorming) (MIT; see UPSTREAM_LICENSE).

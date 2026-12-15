@@ -3,7 +3,7 @@
   "kind": "episode",
   "skills": [
     "execute-plan",
-    "plan",
+    "writing-plans",
     "handoff"
   ],
   "prompts": [

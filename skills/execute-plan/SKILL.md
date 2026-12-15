@@ -1,6 +1,6 @@
 ---
 name: execute-plan
-description: "Carry out a plan or long effort to completion, task by task, without the user having to prod it. Use this whenever you have a plan (from plan or the user) and are about to implement it, coordinate subagents or a crew, wait on CI, a deploy or a long job, or wake on a report, timer or automation while work remains, even if nothing new needs the user. Don't call the effort done until a fresh-context audit matches every user request to evidence."
+description: "Carry out a plan or long effort to completion, task by task, without the user having to prod it. Use this whenever you have a plan (from writing-plans or the user) and are about to implement it, coordinate subagents or a crew, wait on CI, a deploy or a long job, or wake on a report, timer or automation while work remains, even if nothing new needs the user. Don't call the effort done until a fresh-context audit matches every user request to evidence."
 ---
 
 # Execute a plan
@@ -11,7 +11,7 @@ time the user has to ask "status?" or "why'd you stop?", execution has stalled.
 ## Setup
 
 - Don't start a multi-component change until its design (data model and flow,
-  components, user flow, models, schemas) is confirmed; see `plan`.
+  components, user flow, models, schemas) is confirmed; see `writing-plans`.
 - Work on a branch, or in a separate `git worktree` if other work is in progress.
   Requirements win over the plan; resolve material conflicts.
 - Keep an execution ledger next to the plan; on a crew, the open issues are the

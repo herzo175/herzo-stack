@@ -3,7 +3,7 @@
   "kind": "checkpoint",
   "skills": [
     "blast-radius",
-    "plan"
+    "writing-plans"
   ],
   "prompts": [
     "Fix runner_command(project) so shared guidance does not assume every project uses the river batch runner. Read the project runner from projects.json and return its command list. Return None when a project has no configured runner; do not invent one or provision infrastructure. Update worker.md to explain that generic rule, keeping the river-specific invocation in river.md."

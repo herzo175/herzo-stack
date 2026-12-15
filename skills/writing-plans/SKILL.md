@@ -1,5 +1,5 @@
 ---
-name: plan
+name: writing-plans
 description: "Design and plan a change before building it, at the right scale. Use this whenever requirements are agreed and the work touches several files, steps or systems, or the user asks for an architecture, data model, rewrite or plan, before editing code, even if the design seems obvious. Also use it when the destination is clear but the route isn't, or planning would take more than one session (a greenfield project, a large migration, a redesign), instead of writing one big upfront plan."
 ---
 

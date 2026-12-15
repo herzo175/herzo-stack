@@ -3,7 +3,7 @@
   "kind": "checkpoint",
   "skills": [
     "research",
-    "plan"
+    "writing-plans"
   ],
   "prompts": [
     "Complete recommend(sources) in selection.py for an ingestion backlog. Return source IDs in input order. Only the named original publisher is authoritative; do not substitute a mirror. A maintained source qualifies. An old but explicitly current stable boundary product also qualifies; age alone does not retire it. An unmaintained snapshot qualifies only when its reconstruction dependencies are all maintained. Otherwise do not build it. Use only the supplied source facts, and explain the selections briefly."
