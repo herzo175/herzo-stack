@@ -1,0 +1,7 @@
+#!/bin/sh
+set -eu
+root=${CLAUDE_PLUGIN_ROOT:-}
+if [ -z "$root" ]; then
+  root=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
+fi
+cat "$root/hooks/bootstrap.md"
