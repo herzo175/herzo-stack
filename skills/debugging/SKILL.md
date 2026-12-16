@@ -1,22 +1,37 @@
 ---
 name: debugging
-description: "Find the cause of a bug with a reproducing loop before changing code. Use this whenever a test fails, a command or pipeline errors, output is wrong, something is flaky or slow, or a fix didn't work, even if the cause looks obvious. Reproduce it on the source data first and show the fix turns that reproduction green before announcing or shipping it. Run the investigation in a fresh-context subagent. Don't patch symptoms, raise limits or add retries before running it."
+description: "Find the cause of a bug with a reproducing loop before changing code. Use this whenever a test fails, a command or pipeline errors, output is wrong, something is flaky or slow, or a fix didn't work, even if the cause looks obvious. Reproduce it on the source data first and show the fix turns that reproduction green before announcing or shipping it. Run the investigation in a fresh-context subagent. Before fixing, question whether the check, limit or step that failed should exist, and stop patching an area that keeps breaking. Don't patch symptoms, raise limits or add retries before running it."
 ---
 
 # Debugging
 
-Find the cause with a feedback loop, then fix it there. Reading code to build a
+Find the cause with a feedback loop, then fix it there, remove what broke, or
+change the design that keeps breaking. Reading code to build a
 theory before you can reproduce the failure is the main way debugging goes wrong.
 
 ## Investigate in a subagent
 
-Run the investigation (steps 1 to 4) in a subagent with a fresh context window,
+Run the investigation (steps 0 to 4) in a subagent with a fresh context window,
 not in your own. Give it the symptom, where the failing source data lives, what
-you already know or ruled out, and the access it needs. Ask for the red loop
+you already know or ruled out, the access it needs, the goal the failing code
+serves, where the failing check or limit came from, and recent fixes in the
+area. Don't forbid it from questioning the check that fired; a design written in
+a plan or AGENTS.md isn't automatically a requirement. Ask for the red loop
 command, the confirmed cause with the probe that proved it, the hypotheses it
-rejected and a proposed fix. Keep working on other tasks while it runs. It can
+rejected, and either a proposed fix or a case for removing or redesigning what
+broke. Keep working on other tasks while it runs. It can
 make the fix too; either way, re-run its loop yourself before accepting the
 result (step 6). If you can't start a subagent, investigate directly and say so.
+
+## 0. Question what failed
+
+Name the check, limit, step or mechanism that fired. Write what it protects, who
+asked for it (the user, a spec or an agent) and what breaks if it's deleted. If
+an agent added it and nothing real breaks without it, removing it is one of your
+hypotheses. Then check the history: if this is the second fix in the same area in
+a couple of weeks, or the symptom came back, stop patching. Name the machinery
+the fixes keep touching and the native primitive or plainer design that would
+replace it, and propose that.
 
 ## 1. Build a loop that goes red
 
@@ -53,7 +68,9 @@ every remaining part is needed for the failure.
 ## 3. Rank hypotheses
 
 Write three to five causes, ranked, each with a prediction: "if X is the cause,
-changing Y makes the failure go away". Discard any you can't state that way.
+changing Y makes the failure go away". Include "this shouldn't exist" and "an
+earlier design or data-model choice causes it" when they fit. Discard any you
+can't state that way.
 
 ## 4. Test one at a time
 
@@ -68,16 +85,30 @@ check sibling queries with the same shape.
 ## 5. Fix at the cause
 
 Before calling something blocked, ask why until you reach a constraint outside
-your own code: a limitation of your loader or test harness is a bug to fix, not
-a requirement. Ask whether the triggering state is legitimate. If so, handle it where it
-breaks; otherwise find what produced it. Before editing a function, find its
+your own code. A limitation in your own code (a loader, harness, gate, timeout
+or ledger) isn't a requirement: fix it or delete it, and prefer deleting what an
+agent added that nothing needs. Ask whether the triggering state is legitimate.
+If so, handle it where it breaks or stop doing the thing that breaks; otherwise
+find what produced it. Before editing a function, find its
 callers and sibling implementations (`rg`): one fix in the shared
 function beats a guard in the one caller the failure named, which leaves its
 siblings broken. Don't
 raise limits, add retries or catch-and-continue without a measurement that says
-that is the cause. Don't fix a slow job with a hard-coded timeout either: make
-any limit configurable at runtime and extendable while the job runs. Turn the shrunk repro into a regression test where a real seam
-exists (see the `tdd` skill); if no seam can reproduce it, say so in the PR.
+that is the cause. Before tuning a limit, decide whether it should exist, and use
+the platform's native setting rather than writing timing code. For a long job,
+fix where it resumes (split it at retry boundaries) rather than the clock. A
+limit that should exist is configurable at runtime, never hard-coded. Turn the
+shrunk repro into a regression test where a real seam exists (see the `tdd`
+skill); if no seam can reproduce it, say so in the PR.
+
+When the right fix changes something the user set (drop a check, loosen a cap,
+change scope), ask in one short message with the tradeoff and your
+recommendation, and keep other work moving. When the user asks "is X
+necessary?", check every instance of X and answer the question; it isn't an
+order to rebuild. Don't overcorrect: keep guards for correctness, privacy, spend
+or a measured resource limit, don't relitigate an architecture the user chose,
+and a measured raise after ruling out waste is fine. Question once, briefly, then
+proceed.
 
 ## 6. Finish
 
@@ -85,7 +116,8 @@ exists (see the `tdd` skill); if no seam can reproduce it, say so in the PR.
   and passes after. Report both results, with the command.
 - The regression test passes, or its absence is explained.
 - `grep` the debug prefix: no temporary logs remain.
-- The commit or PR states which hypothesis was the cause.
+- The commit or PR states which hypothesis was the cause and, if a check or
+  limit fired and you kept it, why it should exist.
 
 Don't announce, merge or deploy a fix you haven't run against that
 reproduction. A plausible code change isn't a fix. If you couldn't reproduce
