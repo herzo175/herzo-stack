@@ -2,6 +2,7 @@
   "id": "repeatable-local-bootstrap",
   "kind": "episode",
   "skills": [
+    "herzo-stack",
     "writing-plans",
     "execute-plan",
     "simplify-diff"

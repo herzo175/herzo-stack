@@ -20,8 +20,10 @@ time the user has to ask "status?" or "why'd you stop?", execution has stalled.
   done with evidence (the command and its output, the commit, the live check) or
   the user drops it. Don't defer or drop work on your own: deferred work keeps an
   owner and a trigger. Also log each decision the plan didn't make (`Ruling:
-  <decision>. Why: <reason>. If wrong: <cost>`). After compaction, reconcile the
-  ledger with git and resume unfinished work.
+  <decision>. Why: <reason>. If wrong: <cost>`). Record consequential decisions
+  as proposed, confirmed, implemented or superseded. After compaction, recover
+  pending decisions and reconcile notes with newer user direction and actual
+  state; don't treat a restart or stale note as approval. Resume unfinished work.
 
 ## Per task
 

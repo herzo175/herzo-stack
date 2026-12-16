@@ -122,6 +122,9 @@ before writing steps or building; when they change one piece, update every piece
 touches. For a small change, a short sketch is enough: the goal, the decisions,
 what's out of scope and the open risks.
 
+Label consequential choices as user requirements, agent proposals, or unresolved
+assumptions; briefly say why each proposal matters.
+
 ## Step plan
 
 1. Map the files to create or change and what each is responsible for. Follow the existing

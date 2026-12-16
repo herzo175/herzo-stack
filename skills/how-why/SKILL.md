@@ -16,6 +16,9 @@ working model: the entry points, the main flow with `file:line` references, the
 data it owns, and what calls it. State your interpretation if the question
 is ambiguous; the user can redirect.
 
+For an unfamiliar area, sketch the entry point, main flow, data stores and
+external dependencies at the detail the task needs; mark unknowns.
+
 For "where should this live": name the module that owns the related state or
 behavior, and the existing pattern the change should copy.
 

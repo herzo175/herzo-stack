@@ -24,6 +24,7 @@
     "./skills/execute-plan",
     "./skills/grill",
     "./skills/handoff",
+    "./skills/herzo-stack",
     "./skills/how-why",
     "./skills/measure",
     "./skills/writing-plans",

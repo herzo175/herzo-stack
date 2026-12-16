@@ -13,6 +13,7 @@ what helped and cutting always-on bootstraps, "MUST" triggers and ticket sprawl.
 
 | Skill | What it does | Adapted from |
 | --- | --- | --- |
+| `herzo-stack` | Choose and follow the relevant skills for the current task. | Original |
 | `research` | Look up how something is actually done, from primary sources, before deciding or building. | Matt Pocock's `research` |
 | `debugging` | Find the cause of a bug with a reproducing loop before changing code. | Matt Pocock's `diagnosing-bugs` and Lauren Tan's pstack `principle-fix-root-causes`, and the `ponytail` skill |
 | `tdd` | Write a failing test before fixing a bug. | Lauren Tan's pstack `tdd` |

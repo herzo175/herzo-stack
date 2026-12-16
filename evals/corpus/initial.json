@@ -47,6 +47,7 @@
     ],
     "origin": "incident_reconstruction",
     "skills": [
+      "herzo-stack",
       "writing-plans",
       "execute-plan",
       "simplify-diff"
