@@ -35,6 +35,36 @@ strong one for ambiguous investigation or design. Mix providers. Investigative
 work of any kind (a bug, a stuck job, a failed check, research, how existing
 code works) goes to a fresh-context subagent, not your own context.
 
+## Try it locally first
+
+Production isn't the test loop. A deploy that fails on something a local run
+would have caught costs a release, a rerun of upstream work and hours; the same
+failure locally costs minutes.
+
+- **Real data, small slice.** Run the change through its real entry point, with
+  production's config, on a bounded slice of real data (a production sample, the
+  lake, a captured payload, a read-only replica) that keeps real cardinality,
+  skew and sizes. Synthetic data proves logic, not fit; use it only when no real
+  data is reachable, and say so.
+- **Get access once.** If you can't read the real data from where you work, ask
+  once for a standing read-only grant, port-forward or exported sample, and pass
+  it to workers. Don't ship a probe or a deploy just to read data, and don't
+  brief workers with fixtures when the real data exists.
+- **Match the runtime.** Same image, grants, credential lifetimes and resource
+  limits. Budget memory for the whole process (every engine, cache and runtime
+  in it) against the container limit, and test under that limit, measuring
+  process memory rather than what one engine reports. Try CI and release changes
+  in the runner image first.
+- **Project before launching anything long.** From the sample, measure time,
+  peak memory and disk per stage and extrapolate the full run against its
+  limits. If the job has never finished on current code, say so, and make it
+  resume in bounded batches that log progress, so a failure costs one batch and
+  names what failed.
+- **A local failure is a real failure.** If the sample fails or never reaches
+  the changed step, shrink it and rerun; don't call it a local constraint.
+- If only production can check something, say what and why, deploy the
+  smallest change that checks it, and check it right away.
+
 ## Keep going
 
 Don't ask "should I continue?". Decide ambiguities and record them as rulings.
@@ -77,11 +107,14 @@ proxies, connected CLIs and MCP servers, another model.
 
 ## Before launch: integrate locally, don't gate
 
-With no users yet, broken changes are cheap and waiting is expensive. CI is
-slow and costs money, so it isn't your test loop. Expect many conflicts and
+With no users yet, broken changes are cheap and waiting is expensive. CI and
+deploys are slow and cost money, so neither is your test loop: find failures
+locally on real data first. A deploy that fails on something a local run would
+have caught is a miss; add the local run before redeploying. Expect many conflicts and
 fixes, and make each one cheap.
 
-- Run the tests covering your change and a smoke check locally. Don't build out
+- Run the change locally on real data (see above) and the tests for every area it
+  touches, imports included. Don't build out
   test suites while the code is still changing: new non-trivial logic (a branch,
   a parser, money, security, data writes, a bug fix) gets one small test or
   assert-based self-check, and other bugs get noted and fixed in sweeps.

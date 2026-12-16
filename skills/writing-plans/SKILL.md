@@ -129,10 +129,15 @@ what's out of scope and the open risks.
 2. Break the work into tasks: the smallest change with its own check that a reviewer could accept
    or reject alone. Put refactoring that makes the change easy first.
 3. Give each task concrete steps with a checkable result (write the failing test, see it fail,
-   change, run tests, commit), naming exact files, functions and commands.
+   change, run tests, run it locally on real data, commit), naming exact files, functions and
+   commands.
 4. Add a header: the goal in one sentence, the approach in two or three, a link to the source
    requirements, their constraints, and risks no check covers. For tasks that exchange calls or
-   data, name their interfaces and check names, types and exact values agree.
+   data, name their interfaces and check names, types and exact values agree. Say how each
+   change runs locally and where its real data comes from (a production sample, a captured
+   payload, a read-only replica); if there's no local path, the first task builds one. For a
+   long or heavy job, plan a sample run and its projection against the job's time, memory and
+   disk limits.
 
 The first tasks deliver the first useful outcome end to end; later tasks widen it.
 
