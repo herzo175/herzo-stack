@@ -1,6 +1,6 @@
 ---
 name: research
-description: "Look up how something is actually done, from primary sources, before deciding or building. Use this whenever a decision depends on a fact outside the repository (an API's behavior, a library's capabilities, a platform's limits, pricing, a version's changes), and before designing any new mechanism such as infrastructure, auth or tokens, an integration, scheduling, retries or caching, to find the standard approach and existing tools first. Use it even when you think you already know the answer, if being wrong would mean building the wrong thing. Always run it in a fresh-context subagent."
+description: "Look up how something is actually done, from primary sources, before deciding or building. Use this whenever a decision depends on a fact outside the repository (an API's behavior, a library's capabilities, a platform's limits, pricing, a version's changes), and before designing any new mechanism such as infrastructure, auth or tokens, an integration, scheduling, retries or caching, to find the standard approach and existing tools first. Use it even when you think you already know the answer, if being wrong would mean building the wrong thing. Run it in a fresh-context subagent unless one doc page or command settles it."
 ---
 
 # Research
@@ -12,7 +12,7 @@ conversation.
 
 Start a subagent with a fresh context window and give it: the question, the decision it feeds,
 what is already known or ruled out, and where to save the findings. Keep working while it reads.
-Do this even for a quick fact. If delegation is unavailable, do the research
+When one doc page or command settles it, look it up directly. If delegation is unavailable, do the research
 directly and report that limitation.
 
 ## What the researcher does

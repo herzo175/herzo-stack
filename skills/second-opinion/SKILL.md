@@ -63,6 +63,6 @@ entry points and tests, trace the main data flows end to end, state the load you
 assumed, and say which parts you didn't read.
 
 One round. Don't loop review and fix: re-review only when a fix changed the
-design. Before launch, a review is input to the next change, not a merge gate.
+design. In a pre-launch project (its AGENTS.md or the user says nothing depends on it yet), a review is input to the next change, not a merge gate.
 
 Adapted from cursor/plugins (pstack/skills/interrogate), addyosmani/agent-skills (skills/doubt-driven-development) and DietrichGebert/ponytail (skills/ponytail-review and skills/ponytail-audit) (MIT; see UPSTREAM_LICENSE).

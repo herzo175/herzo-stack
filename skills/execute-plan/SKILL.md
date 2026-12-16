@@ -14,9 +14,9 @@ time the user has to ask "status?" or "why'd you stop?", execution has stalled.
   components, user flow, models, schemas) is confirmed; see `writing-plans`.
 - Work on a branch, or in a separate `git worktree` if other work is in progress.
   Requirements win over the plan; resolve material conflicts.
-- Keep an execution ledger next to the plan; on a crew, the open issues are the
-  ledger. List every request the user makes, later asks and corrections
-  included, each with the check that shows it's done. An item leaves the ledger only when it's
+- Keep a request checklist next to the plan; on a crew, the open issues are the
+  checklist. List every request the user makes, later asks and corrections
+  included, each with the check that shows it's done. An item leaves the checklist only when it's
   done with evidence (the command and its output, the commit, the live check) or
   the user drops it. Don't defer or drop work on your own: deferred work keeps an
   owner and a trigger. Also log each decision the plan didn't make (`Ruling:
@@ -33,9 +33,9 @@ worktrees with the task text, files, constraints, shared interfaces and checks.
 A worker's "done" is a claim: read its diff and re-run the task's check yourself
 before ticking it. Route by how hard the result is to verify: a small model
 for well-defined, checkable tasks (most), a mid-tier one for routine judgment, a
-strong one for ambiguous investigation or design. Mix providers. Investigative
-work of any kind (a bug, a stuck job, a failed check, research, how existing
-code works) goes to a fresh-context subagent, not your own context.
+strong one for ambiguous investigation or design. Investigative work (a bug, a
+stuck job, a failed check, research, how existing code works) goes to a
+fresh-context subagent, unless one or two commands settle it.
 
 ## Try it locally first
 
@@ -45,7 +45,7 @@ failure locally costs minutes.
 
 - **Real data, small slice.** Run the change through its real entry point, with
   production's config, on a bounded slice of real data (a production sample, the
-  lake, a captured payload, a read-only replica) that keeps real cardinality,
+  real data store, a captured payload, a read-only replica) that keeps real cardinality,
   skew and sizes. Synthetic data proves logic, not fit; use it only when no real
   data is reachable, and say so.
 - **Get access once.** If you can't read the real data from where you work, ask
@@ -70,8 +70,9 @@ failure locally costs minutes.
 ## Keep going
 
 Don't ask "should I continue?". Decide ambiguities and record them as rulings.
-An approval covers that kind of action (pushing, merging, deploying) until the
-user revokes it. Use the credentials and tools you have; run operator steps
+An approval covers the actions and targets it names (merging in this repo, this
+deploy) until the user revokes it; don't extend it to other repos or kinds of
+action. Use the credentials and tools you have; run operator steps
 yourself and report afterwards. Small, reversible spend is your call. Ask only
 about deleting data you can't recreate, a large new recurring cost, or a
 direction with no sensible default, once, with your default.
@@ -80,7 +81,7 @@ Progress means the next user-visible outcome works. Watches, PR counts, prepared
 handoffs, green fixtures and local measurements aren't outcomes. When a task
 grows into machinery its slice didn't need, or chases a number nobody asked
 for, stop, cut back to the smallest path to the result, and drop the rest. If
-the user asked for it, it stays on the ledger with an owner and a trigger.
+the user asked for it, it stays on the checklist with an owner and a trigger.
 Before treating behavior as a bug, check the documented contract and the
 user's decisions. An experiment answers one decision with the smallest
 existing operation; record the result, a miss included, and move on.
@@ -88,11 +89,12 @@ existing operation; record the result, a miss included, and move on.
 Every wake (user message, subagent report, CI result, timer, automation) runs
 this loop before you reply or end the turn:
 
-1. **Land** what's ready: merge green work, close tasks whose check you re-ran.
+1. **Land** what's ready: merge green work you're authorized to merge, close
+   tasks whose check you re-ran.
 2. **Unstick** any worker, job or watcher that hasn't moved or is past its
    expected time: check it directly; if the cause isn't obvious, send a
    fresh-context subagent to investigate (see `debugging`), then fix or restaff it.
-3. **Staff** every unblocked task and every open ledger request without an
+3. **Staff** every unblocked task and every open checklist request without an
    owner. A long-running step blocks only the tasks that need its output.
 
 Report progress as "done: X of N" user requests, naming each open one and its
@@ -107,9 +109,11 @@ served. Before calling something blocked, ask why until you reach a constraint
 outside your own code, then try what you have: environment keys, browser tools,
 proxies, connected CLIs and MCP servers, another model.
 
-## Before launch: integrate locally, don't gate
+## Pre-launch projects: integrate locally, don't gate
 
-With no users yet, broken changes are cheap and waiting is expensive. CI and
+This section applies only when the project's AGENTS.md or the user says nothing
+depends on it yet; otherwise follow the repository's own release process. With
+no users yet, broken changes are cheap and waiting is expensive. CI and
 deploys are slow and cost money, so neither is your test loop: find failures
 locally on real data first. A deploy that fails on something a local run would
 have caught is a miss; add the local run before redeploying. Expect many conflicts and
@@ -124,7 +128,9 @@ fixes, and make each one cheap.
   there, review the combined diff, test once, then push and let CI run once.
 - Merge on local checks plus CI's fast checks. Don't hold merges for long
   suites, scheduled runs, drains, quiet periods or long jobs. Fix forward, and
-  deploy batches rather than single fixes.
+  deploy batches rather than single fixes. Fixing forward means shipping the
+  next fix fast, never shipping one you haven't run: the local real-data run
+  always applies.
 
 ## Finish
 
@@ -134,11 +140,11 @@ live check) are part of the slice, not a follow-up. A slice that works on
 fixtures isn't done when the goal is the real thing at its real breadth.
 
 Before you call the effort or a milestone done, have a fresh-context subagent
-audit the ledger against the real state, not the reports: each request has its
+audit the checklist against the real state, not the reports: each request has its
 evidence; the changed code has no stubs, TODOs, `NotImplementedError` or
 placeholder values; new code is reachable from a real entry point; config and
 flags are on where the slice needs them; it's deployed if the slice includes
-deploying; and it covers the real breadth (all N sources, not the pilot). Fold
+deploying; and it covers the real breadth (the full scope, not the pilot). Fold
 in the branch review against the plan (`second-opinion`). The audit gates the word
 "done", not merging or deploying. Every gap becomes a task you staff in the same
 turn. Report what you did and what's running, not what you chose not to do

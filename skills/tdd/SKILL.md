@@ -1,6 +1,6 @@
 ---
 name: tdd
-description: "Write a failing test before fixing a bug. Use this whenever you fix a bug that has a cheap local test path, or a regression test is asked for. If no practical test seam exists, use the closest executable regression check instead of building unrelated infrastructure. Before launch, while the code or product is still changing, don't build out test suites: new non-trivial logic (a branch, a parser, money, security, data writes, a bug fix) gets one small test or an assert-based self-check, and everything else gets a quick executable check."
+description: "Write a failing test before fixing a bug. Use this whenever you fix a bug that has a cheap local test path, or a regression test is asked for. If no practical test seam exists, use the closest executable regression check instead of building unrelated infrastructure. In a pre-launch project (its AGENTS.md or the user says nothing depends on it yet), don't build out test suites: new non-trivial logic (a branch, a parser, money, security, data writes, a bug fix) gets one small test or an assert-based self-check, and everything else gets a quick executable check."
 ---
 
 # Test first for bug fixes
@@ -24,7 +24,7 @@ strings, of timing or global state, or one that needs broad harness setup,
 expensive infrastructure or unrelated fixture churn. Use the closest executable check instead (a script, a diff of
 outputs) and say so.
 
-Before launch, while the code or product is still changing, the exception to
+In a pre-launch project (its AGENTS.md or the user says nothing depends on it yet), the exception to
 "no extra tests" is new non-trivial logic (a branch, a parser, money, security,
 data writes, a bug fix): give it one small test or an assert-based self-check
 that fails when it breaks. One good test, not coverage; skip tests for trivial

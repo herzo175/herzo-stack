@@ -8,7 +8,7 @@ description: "Choose and use the relevant herzo-stack skills for the current tas
 Identify the user's goal and select the skills relevant to the task. Read and
 follow their full instructions rather than relying on their names or descriptions.
 
-- Planning a substantial change: `writing-plans`; carrying it out: `execute-plan`.
+- Planning any change beyond a one-file tweak: `writing-plans`; carrying it out: `execute-plan`.
 - Investigating a failure: `debugging`; researching external facts: `research`.
 - Challenging a decision or reviewing work: `second-opinion`.
 - For other work, choose from the available skills by their descriptions.

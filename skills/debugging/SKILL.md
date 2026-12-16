@@ -12,7 +12,7 @@ theory before you can reproduce the failure is the main way debugging goes wrong
 ## Investigate in a subagent
 
 Run the investigation (steps 0 to 4) in a subagent with a fresh context window,
-not in your own. Give it the symptom, where the failing source data lives, what
+not in your own, unless one or two commands find the cause. Give it the symptom, where the failing source data lives, what
 you already know or ruled out, the access it needs, the goal the failing code
 serves, where the failing check or limit came from, and recent fixes in the
 area. Don't forbid it from questioning the check that fired; a design written in
@@ -36,7 +36,7 @@ replace it, and propose that.
 ## 1. Build a loop that goes red
 
 Get one command that reproduces the exact symptom on the source data, and run it.
-Use the real input that failed: the record, file, payload, query or publisher
+Use the real input that failed: the record, file, payload, query or source
 bytes from the report or the logs (a copy, read-only access or a captured
 sample). A fixture you write from your theory only confirms the theory; shrink
 the real input instead. In rough order of preference:

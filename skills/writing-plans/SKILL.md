@@ -36,7 +36,7 @@ doesn't fit.
 
 Before planning backward compatibility, identify the existing consumers, stored data or
 deployment constraints that require it. Update all callers directly when that is safe;
-an interface with no consumers does not need a compatibility layer. Before launch, also plan no
+an interface with no consumers does not need a compatibility layer. In a pre-launch project (its AGENTS.md or the user says nothing depends on it yet), also plan no
 drains, quiet periods, migration rehearsals or safety layers (ledgers, receipts, verifiers,
 readiness flags, approval steps) until a real failure needs one, and make runtime limits
 configurable instead of hard-coded.
@@ -58,15 +58,15 @@ and step through this ladder and take the first rung that works.
 Also check the real alternative: compare against what the user would do without
 this (an agent with web search, the incumbent product), and don't frame use
 cases around what the current system happens to have. Prefer generic mechanisms
-(tags with and/or filters) over special concepts, paired and predictable
-parameters (`max_pages` with `page_offset`), one concern per endpoint, and slow
+over special concepts, paired and predictable parameters, one concern per
+endpoint, and slow
 work split into steps that retry without redoing earlier ones.
 
 **Native primitives at every layer.** Before writing your own launcher,
 scheduler, retry loop, queue, lock, ledger, cache or auth layer, use what each
 layer you build on already provides:
 
-- **Orchestrator:** jobs, assets, steps, partitions, retry policies, sensors,
+- **Orchestrator:** jobs, steps, partitions, retry policies, triggers,
   concurrency limits and its own run launcher.
 - **Queue or broker:** acknowledgements, redelivery, dead-letter queues, delayed
   retries and consumer prefetch.
@@ -147,7 +147,7 @@ The first tasks deliver the first useful outcome end to end; later tasks widen i
 Save it where the user wants (default `docs/plans/YYYY-MM-DD-<name>.md`, or scratch), with
 checkboxes. Check every requirement maps to a task and no task does unrequested work. Give
 each requirement a done check (a command, a live check or real data that proves it, not
-"implemented"); these become the execution ledger in `execute-plan`.
+"implemented"); these become the request checklist in `execute-plan`.
 
 ## Map
 

@@ -9,7 +9,7 @@ They're adapted from [obra/superpowers](https://github.com/obra/superpowers),
 [pstack](https://github.com/cursor/plugins/tree/main/pstack),
 [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) and
 [ponytail](https://github.com/DietrichGebert/ponytail), keeping
-what helped and cutting always-on bootstraps, "MUST" triggers and ticket sprawl.
+what helped and cutting long always-on bootstraps, "MUST" triggers and ticket sprawl.
 
 | Skill | What it does | Adapted from |
 | --- | --- | --- |
@@ -107,8 +107,8 @@ To tell agents these skills exist and to suggest improvements to them, put a sho
 ## Writing a skill here
 
 - The description says what the skill does and lists the concrete situations that should trigger
-  it, ending with "even if…" where models tend to skip it. No "MUST" or "ANY", and no
-  session-start bootstrap.
+  it, ending with "even if…" where models tend to skip it. No "MUST" or "ANY". The only
+  session-start text is the short pointer in `hooks/bootstrap.md`.
 - Before building a new mechanism, the skill should point at `research` to find the standard
   approach first.
 - Quote the description in double quotes: an unquoted `: ` inside it breaks YAML for some

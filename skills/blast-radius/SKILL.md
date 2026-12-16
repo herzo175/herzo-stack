@@ -1,6 +1,6 @@
 ---
 name: blast-radius
-description: "Find what a change could break beyond its diff, and prove the facts its safety rests on. Use this before changing data already written, auth, or a contract that deployed clients depend on, or whenever the user asks what could break. Before launch, skip it for ordinary changes and fix forward."
+description: "Find what a change could break beyond its diff, and prove the facts its safety rests on. Use this before changing data already written, auth, or a contract that deployed clients depend on, or whenever the user asks what could break. In a pre-launch project (its AGENTS.md or the user says nothing depends on it yet), skip it for ordinary changes and fix forward."
 ---
 
 # Blast radius
