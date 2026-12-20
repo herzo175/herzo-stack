@@ -19,7 +19,7 @@ what helped and cutting long always-on bootstraps, "MUST" triggers and ticket sp
 | `tdd` | Write a failing test before fixing a bug. | Lauren Tan's pstack `tdd` |
 | `measure` | Check a number before reporting or acting on it. | Lauren Tan's pstack `principle-explain-the-number` and `benchmark-checklist` |
 | `simplify-diff` | Clean up your own diff without changing behavior. | Addy Osmani, pstack and ponytail |
-| `deslop` | Write plainly. | Lauren Tan's pstack `unslop` |
+| `deslop` | Spot and remove AI slop patterns so writing reads plainly. | Lauren Tan's pstack `unslop` |
 | `correct` | Make a repeated mistake impossible instead of adding another rule. | Lauren Tan's pstack `correct` |
 | `grill` | Reach a shared understanding of what to build before building it, through short rounds of questions with recommended answers. | mattpocock/skills (skills/productivity/grilling) and obra/superpowers (skills/brainstorming) |
 | `writing-plans` | Design and plan a change before building it: simplify and confirm the design, then a step plan, or a decision map for foggy multi-session efforts. | obra/superpowers (skills/writing-plans), pstack, mattpocock/skills (wayfinder) and ponytail (the reuse ladder) |

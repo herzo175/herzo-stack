@@ -29,7 +29,7 @@ instructions rather than relying on the one-liners below.
 - `correct`: a mistake keeps recurring; make it impossible instead of adding a rule.
 
 **Communicating**
-- `deslop`: write PRs, comments, docs and summaries plainly.
+- `deslop`: spot and cut AI slop patterns (filler, AI vocabulary, inflated phrasing) in PRs, comments, docs and summaries.
 - `handoff`: leave a document a fresh session can continue from.
 
 Use only the skills that fit. Don't turn a trivial request into a planning

@@ -1,11 +1,4 @@
-Herzo-stack skills are available for this session. Read the relevant skill before
-starting work and follow it; don't rely on its name alone.
-
-- Use `research` for external facts and standard approaches.
-- Use `writing-plans` for any change beyond a one-file tweak, then
-  `execute-plan` to carry it through and verify completion.
-- Use `debugging` for failures and investigations, and `second-opinion` for
-  independent reviews and consequential decisions.
-
-Other skills apply according to their descriptions. Skip unnecessary process for
-trivial requests. The user's explicit instructions take precedence.
+Herzo-stack skills are available for this session. For any task beyond a quick
+answer or one-file tweak, read the `herzo-stack` skill: it lists every skill and
+when to use it. Then read and follow the ones that fit. Skip process for trivial
+requests; the user's explicit instructions take precedence.
