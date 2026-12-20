@@ -65,3 +65,10 @@ def test_every_pack_skill_has_an_explicit_case():
     cases = load_scenarios(ROOT / "cases", [], True)
     expected = {path.parent.name for path in (ROOT.parent / "skills").glob("*/SKILL.md")}
     assert {skill for case in cases for skill in case.skills} == expected
+
+
+def test_directory_skill_lists_every_skill():
+    skills = {path.parent.name for path in (ROOT.parent / "skills").glob("*/SKILL.md")}
+    directory = (ROOT.parent / "skills/herzo-stack/SKILL.md").read_text()
+    missing = {s for s in skills - {"herzo-stack"} if f"`{s}`" not in directory}
+    assert not missing, f"Add to skills/herzo-stack/SKILL.md: {sorted(missing)}"
