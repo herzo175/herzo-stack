@@ -1,6 +1,6 @@
 ---
 name: debugging
-description: "Find the cause of a bug with a reproducing loop before changing code. Use this whenever a test fails, a command or pipeline errors, output is wrong, something is flaky or slow, or a fix didn't work, even if the cause looks obvious. Reproduce it on the source data first and show the fix turns that reproduction green before announcing or shipping it. Run the investigation in a fresh-context subagent. Before fixing, question whether the check, limit or step that failed should exist, and stop patching an area that keeps breaking. Don't patch symptoms, raise limits or add retries before running it."
+description: "Find the cause of a bug with a reproducing loop before changing code. Use this whenever a test fails, a command or pipeline errors, output is wrong, something is flaky or slow, or a fix didn't work, even if the cause looks obvious. Reproduce it on the source data first and show the fix turns that reproduction green before announcing or shipping it. Run the investigation in a fresh-context subagent. Shift left: before fixing, question whether the check, limit or step that failed should exist, and stop patching an area that keeps breaking. Don't patch symptoms, raise limits or add retries before running it."
 ---
 
 # Debugging
@@ -23,7 +23,12 @@ broke. Keep working on other tasks while it runs. It can
 make the fix too; either way, re-run its loop yourself before accepting the
 result (step 6). If you can't start a subagent, investigate directly and say so.
 
-## 0. Question what failed
+## 0. Shift left: question what failed
+
+Trace the failure back to the earliest stage that let it in (requirement,
+design or data model, code, test, deploy) and fix it there; a fix at a later
+stage than the cause is a patch.
+
 
 Name the check, limit, step or mechanism that fired. Write what it protects, who
 asked for it (the user, a spec or an agent) and what breaks if it's deleted. If
