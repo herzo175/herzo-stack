@@ -63,7 +63,8 @@ One word is weak evidence; a cluster of these is the tell.
   plain-text destinations (commit messages, terminal, plain Slack).
 - **Typography.** Em dashes, and " - " or "--" standing in for them; curly
   quotes (use straight, but never alter a quotation); decorative emoji and
-  ✅/❌/🚀 as bullets or status. En dashes in number ranges are fine.
+  ✅/❌/🚀 as bullets or status; the interpunct (·) as a separator (use commas
+  in lists, or | as a delimiter). En dashes in number ranges are fine.
 - **Leftovers.** Placeholders ("[Your Name]", "TODO: add link", "2026-xx-xx"),
   tool residue ("oaicite", "turn0search0"), notes to the drafter ("verify before
   publishing"), "Here is the updated…". Fill in or delete.
