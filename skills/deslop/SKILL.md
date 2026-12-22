@@ -17,6 +17,11 @@ One word is weak evidence; a cluster of these is the tell.
 - **Filler and hedging.** "It is important to note that", "in order to" (use
   "to"), "could potentially" (use "may" or "might"), generic closers ("this
   improves overall robustness").
+- **Over-qualifying.** Say what is true and what the thing does. Don't lead with
+  limits, doubts or disclaimers, or attach a qualifier to every claim ("sample
+  message", "simulated", "asks about anything it can't settle"). Research if a
+  required disclosure should be added, and leave the decision of where to put it
+  with the builder.
 - **AI vocabulary.** additionally, align with, bolster, crucial, delve, enhance,
   foster, garner, highlight (verb), intricate, landscape, leverage, meticulous,
   multifaceted, pivotal, robust, seamless, showcase, tapestry, testament,
