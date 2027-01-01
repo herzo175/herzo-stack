@@ -1,6 +1,6 @@
 {
   "name": "herzo-stack",
-  "version": "0.3.5",
+  "version": "0.4.0",
   "description": "Personal agent skills with concrete triggers: research-first planning, debugging, TDD, measurement, review and plain writing.",
   "author": {
     "name": "Jeremy Herzog",
@@ -22,7 +22,6 @@
     "./skills/debugging",
     "./skills/deslop",
     "./skills/execute-plan",
-    "./skills/grill",
     "./skills/handoff",
     "./skills/herzo-stack",
     "./skills/how-why",
@@ -32,7 +31,6 @@
     "./skills/research",
     "./skills/second-opinion",
     "./skills/simplify-diff",
-    "./skills/tdd",
     "./skills/to-tickets"
   ]
 }

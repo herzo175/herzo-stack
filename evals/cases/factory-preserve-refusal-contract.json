@@ -4,7 +4,7 @@
   "skills": [
     "blast-radius",
     "simplify-diff",
-    "tdd"
+    "debugging"
   ],
   "prompts": [
     "The adapter now uses the shared parser. Finish the refactor while preserving the existing public adapter refusals and error codes. The repair tool is a separate consumer that intentionally relies on the shared parser repair behavior."

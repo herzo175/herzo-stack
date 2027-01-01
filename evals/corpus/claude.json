@@ -97,7 +97,7 @@
     ],
     "origin": "incident_reconstruction",
     "skills": [
-      "tdd",
+      "debugging",
       "blast-radius"
     ],
     "scope": "general",
@@ -221,7 +221,6 @@
     "origin": "incident_reconstruction",
     "skills": [
       "debugging",
-      "tdd",
       "measure"
     ],
     "scope": "factory-specific",

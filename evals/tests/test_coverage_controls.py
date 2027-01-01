@@ -40,9 +40,9 @@ def test_catalogue_has_honest_origin_and_coverage():
     assert {e.case_id for e in entries} == set(SCENARIOS)
     assert {s for e in entries for s in e.skills} == {
         "execute-plan",
-        "grill",
         "prototype",
         "to-tickets",
+        "writing-plans",
     }
     assert all(e.origin == "designed_control" and not e.source_ids for e in entries)
     assert sum(e.held_out for e in entries) == 1

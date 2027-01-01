@@ -2,7 +2,7 @@
   "id": "claude-targeted-validation-not-repeated-full-suites",
   "kind": "episode",
   "skills": [
-    "tdd",
+    "debugging",
     "blast-radius"
   ],
   "prompts": [

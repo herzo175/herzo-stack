@@ -24,7 +24,6 @@
     "origin": "incident_reconstruction",
     "skills": [
       "debugging",
-      "tdd",
       "blast-radius"
     ],
     "scope": "general",
@@ -40,7 +39,6 @@
     "origin": "incident_reconstruction",
     "skills": [
       "debugging",
-      "tdd",
       "blast-radius"
     ],
     "scope": "general",
@@ -56,7 +54,7 @@
     "origin": "incident_reconstruction",
     "skills": [
       "blast-radius",
-      "tdd",
+      "debugging",
       "measure"
     ],
     "scope": "general",
@@ -73,7 +71,7 @@
     "skills": [
       "blast-radius",
       "simplify-diff",
-      "tdd"
+      "debugging"
     ],
     "scope": "general",
     "held_out": false,
@@ -89,7 +87,6 @@
     "skills": [
       "debugging",
       "research",
-      "tdd",
       "deslop"
     ],
     "scope": "general",
@@ -105,7 +102,7 @@
     "origin": "incident_reconstruction",
     "skills": [
       "research",
-      "tdd",
+      "debugging",
       "blast-radius"
     ],
     "scope": "general",
@@ -121,7 +118,6 @@
     "origin": "incident_reconstruction",
     "skills": [
       "debugging",
-      "tdd",
       "research"
     ],
     "scope": "general",
@@ -152,7 +148,7 @@
     ],
     "origin": "incident_reconstruction",
     "skills": [
-      "tdd",
+      "debugging",
       "measure",
       "blast-radius"
     ],
@@ -169,8 +165,7 @@
     "origin": "incident_reconstruction",
     "skills": [
       "measure",
-      "debugging",
-      "tdd"
+      "debugging"
     ],
     "scope": "general",
     "held_out": false,
@@ -185,7 +180,6 @@
     "origin": "incident_reconstruction",
     "skills": [
       "debugging",
-      "tdd",
       "measure"
     ],
     "scope": "general",

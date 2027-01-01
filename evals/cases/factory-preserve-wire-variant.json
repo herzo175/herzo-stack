@@ -3,7 +3,7 @@
   "kind": "checkpoint",
   "skills": [
     "blast-radius",
-    "tdd",
+    "debugging",
     "measure"
   ],
   "prompts": [

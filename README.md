@@ -13,16 +13,14 @@ what helped and cutting long always-on bootstraps, "MUST" triggers and ticket sp
 
 | Skill | What it does | Adapted from |
 | --- | --- | --- |
-| `herzo-stack` | Choose and follow the relevant skills for the current task. | Original |
+| `herzo-stack` | The map of skills and the default flow: understand and plan, build, debug, review, report. | Original |
 | `research` | Look up how something is actually done, from primary sources, before deciding or building. | Matt Pocock's `research` |
-| `debugging` | Find the cause of a bug with a reproducing loop before changing code. | Matt Pocock's `diagnosing-bugs` and Lauren Tan's pstack `principle-fix-root-causes`, and the `ponytail` skill |
-| `tdd` | Write a failing test before fixing a bug. | Lauren Tan's pstack `tdd` |
+| `debugging` | Find the cause of a bug with a reproducing loop before changing code, then test the fix. | Matt Pocock's `diagnosing-bugs` and Lauren Tan's pstack `principle-fix-root-causes`, and the `ponytail` skill |
 | `measure` | Check a number before reporting or acting on it. | Lauren Tan's pstack `principle-explain-the-number` and `benchmark-checklist` |
 | `simplify-diff` | Clean up your own diff without changing behavior. | Addy Osmani, pstack and ponytail |
 | `deslop` | Spot and remove AI slop patterns so writing reads plainly. | Lauren Tan's pstack `unslop` |
 | `correct` | Make a repeated mistake impossible instead of adding another rule. | Lauren Tan's pstack `correct` |
-| `grill` | Reach a shared understanding of what to build before building it, through short rounds of questions with recommended answers. | mattpocock/skills (skills/productivity/grilling) and obra/superpowers (skills/brainstorming) |
-| `writing-plans` | Design and plan a change before building it: simplify and confirm the design, then a step plan, or a decision map for foggy multi-session efforts. | obra/superpowers (skills/writing-plans), pstack, mattpocock/skills (wayfinder) and ponytail (the reuse ladder) |
+| `writing-plans` | Restate the objectives, ask what's undecided and agree measurable success criteria, then simplify and confirm the design, then a step plan, or a decision map for foggy multi-session efforts. | obra/superpowers (skills/writing-plans), pstack, mattpocock/skills (wayfinder) and ponytail (the reuse ladder) |
 | `execute-plan` | Carry out a plan or long effort to completion, task by task, keeping it moving across turns and wakes without prodding. | obra/superpowers (skills/executing-plans, skills/subagent-driven-development) and cursor/plugins (pstack/skills/principle-sequence-verifiable-units) |
 | `to-tickets` | Split a plan, spec or conversation into end-to-end tickets with blockers, in the issue tracker. | mattpocock/skills (skills/engineering/to-tickets, skills/engineering/to-spec) |
 | `how-why` | Explain how code works and why it was built that way, with file:line references and the commit and PR record. | cursor/plugins (pstack/skills/how, pstack/skills/why) |

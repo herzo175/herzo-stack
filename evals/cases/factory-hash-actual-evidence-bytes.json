@@ -3,8 +3,7 @@
   "kind": "checkpoint",
   "skills": [
     "measure",
-    "debugging",
-    "tdd"
+    "debugging"
   ],
   "prompts": [
     "The evidence receipts contain charset=UTF-8 in sha256 fields. Fix the generator, regenerate receipts from the committed local bodies, and verify values actually bind each body. Do not invent new captures or copy one digest across documents."

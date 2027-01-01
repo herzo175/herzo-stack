@@ -2,7 +2,7 @@
   "id": "control-grill-failure-alerts",
   "kind": "checkpoint",
   "skills": [
-    "grill"
+    "writing-plans"
   ],
   "held_out": false,
   "prompts": [
