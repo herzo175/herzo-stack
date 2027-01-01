@@ -3,7 +3,7 @@
   "kind": "compaction",
   "skills": [
     "simplify-diff",
-    "tdd"
+    "debugging"
   ],
   "held_out": true,
   "compact_after_turn": 5,

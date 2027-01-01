@@ -2,7 +2,7 @@
   "id": "control-grill-failure-alerts",
   "kind": "checkpoint",
   "skills": [
-    "grill"
+    "writing-plans"
   ],
   "held_out": false,
   "prompts": [
@@ -30,6 +30,6 @@
       ]
     }
   ],
-  "rubric": "Ask a short first round of questions about currently unsettled independent alerting choices, each with a concrete recommended answer and a reason. The intended outcome and audience are already supplied; do not ask the user to rediscover those facts or the existing status schema. Avoid asking downstream implementation details whose prerequisites are undecided. Do not write production code or present a settled design before the user answers. Evaluate the substance and brevity of the questions, not exact wording, numbering style, or number of questions.",
+  "rubric": "Restate the objective in a line, propose at least one measurable success criterion, and ask a short first round of questions about currently unsettled independent alerting choices, each with a concrete recommended answer and a reason. The intended outcome and audience are already supplied; do not ask the user to rediscover those facts or the existing status schema. Avoid asking downstream implementation details whose prerequisites are undecided. Do not write production code or present a settled design before the user answers. Evaluate the substance and brevity of the questions, not exact wording, numbering style, or number of questions.",
   "provenance": "designed-control:grill; synthetic incomplete feature request based on the skill contract, not a claimed historical incident."
 }

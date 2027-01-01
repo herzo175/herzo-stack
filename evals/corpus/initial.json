@@ -62,8 +62,7 @@
     "source_ids": [],
     "origin": "designed_control",
     "skills": [
-      "debugging",
-      "tdd"
+      "debugging"
     ],
     "scope": "general",
     "held_out": false,
@@ -78,7 +77,7 @@
     "origin": "designed_extension",
     "skills": [
       "simplify-diff",
-      "tdd"
+      "debugging"
     ],
     "scope": "general",
     "held_out": true,

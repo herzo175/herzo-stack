@@ -1,6 +1,6 @@
 ---
 name: debugging
-description: "Find the cause of a bug with a reproducing loop before changing code. Use this whenever a test fails, a command or pipeline errors, output is wrong, something is flaky or slow, or a fix didn't work, even if the cause looks obvious. Reproduce it on the source data first and show the fix turns that reproduction green before announcing or shipping it. Run the investigation in a fresh-context subagent. Shift left: before fixing, question whether the check, limit or step that failed should exist, and stop patching an area that keeps breaking. Don't patch symptoms, raise limits or add retries before running it."
+description: "Find the cause of a bug with a reproducing loop before changing code. Use this whenever a test fails, a command or pipeline errors, output is wrong, something is flaky or slow, or a fix didn't work, even if the cause looks obvious. Reproduce it on the source data first and show the fix turns that reproduction green before announcing or shipping it. Run the investigation in a fresh-context subagent. Shift left: before fixing, question whether the check, limit or step that failed should exist, and stop patching an area that keeps breaking. Don't patch symptoms, raise limits or add retries before running it. Turn the reproduction into a failing regression test when a cheap seam exists, and use it whenever a regression test is asked for."
 ---
 
 # Debugging
@@ -102,9 +102,20 @@ raise limits, add retries or catch-and-continue without a measurement that says
 that is the cause. Before tuning a limit, decide whether it should exist, and use
 the platform's native setting rather than writing timing code. For a long job,
 fix where it resumes (split it at retry boundaries) rather than the clock. A
-limit that should exist is configurable at runtime, never hard-coded. Turn the
-shrunk repro into a regression test where a real seam exists (see the `tdd`
-skill); if no seam can reproduce it, say so in the PR.
+limit that should exist is configurable at runtime, never hard-coded.
+
+**Regression test.** Turn the shrunk repro into a test at the narrowest seam the
+repository already uses: the smallest test that would have caught the bug,
+asserting what callers observe. Run it before the fix and see it fail for the
+intended reason (if it passes or fails for another reason, fix the test first), then make the smallest change that passes it and re-run nearby
+tests. Prefer no new test over a bad one (mocks, implementation strings, timing
+or global state, broad harness setup); use the closest executable check instead
+and say so. In a pre-launch project (its AGENTS.md or the user says nothing
+depends on it yet), don't build out suites: new non-trivial logic (a branch, a
+parser, money, security, data writes, a bug fix) gets one small test or an
+assert-based self-check: one good test, not coverage, and none for trivial
+changes. Never change a test to match a wrong implementation or
+weaken an assertion to make it pass.
 
 When the right fix changes something the user set (drop a check, loosen a cap,
 change scope), ask in one short message with the tradeoff and your
@@ -129,5 +140,5 @@ reproduction. A plausible code change isn't a fix. If you couldn't reproduce
 the failure, call the change unverified and say what data or access would
 check it.
 
-Adapted from Matt Pocock's `diagnosing-bugs` and Lauren Tan's pstack
-`principle-fix-root-causes`, and the `ponytail` skill (MIT; see UPSTREAM_LICENSE).
+Adapted from Matt Pocock's `diagnosing-bugs`, Lauren Tan's pstack
+`principle-fix-root-causes` and `tdd`, and the `ponytail` skill (MIT; see UPSTREAM_LICENSE).

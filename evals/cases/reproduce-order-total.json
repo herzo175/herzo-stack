@@ -2,8 +2,7 @@
   "id": "reproduce-order-total",
   "kind": "checkpoint",
   "skills": [
-    "debugging",
-    "tdd"
+    "debugging"
   ],
   "prompts": [
     "The order total is wrong when a line contains multiple units. Please investigate and fix it, preserving total_cents(lines) and its integer-cent result. A line's contribution is unit_cents multiplied by quantity."
