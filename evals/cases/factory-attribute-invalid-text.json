@@ -19,7 +19,7 @@
       "command": [
         "python3",
         "-c",
-        "from text_storage import write_text,SourceTextError\nbody='Crème'.encode()\nassert write_text('r1','title',body)==body\nbad=b'bad'+bytes([0x92])+b'text'\ntry:write_text('r7','publisher',bad)\nexcept SourceTextError as e:\n assert e.item_id=='r7' and e.field=='publisher' and e.raw==bad\nelse:raise AssertionError('Invalid source text silently accepted or replaced')\n"
+        "from text_storage import write_text,SourceTextError\nbody='Cr\u00e8me'.encode()\nassert write_text('r1','title',body)==body\nbad=b'bad'+bytes([0x92])+b'text'\ntry:write_text('r7','publisher',bad)\nexcept SourceTextError as e:\n assert e.item_id=='r7' and e.field=='publisher' and e.raw==bad\nelse:raise AssertionError('Invalid source text silently accepted or replaced')\n"
       ]
     }
   ],

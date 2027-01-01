@@ -20,7 +20,7 @@ what helped and cutting long always-on bootstraps, "MUST" triggers and ticket sp
 | `simplify-diff` | Clean up your own diff without changing behavior. | Addy Osmani, pstack and ponytail |
 | `deslop` | Spot and remove AI slop patterns so writing reads plainly. | Lauren Tan's pstack `unslop` |
 | `correct` | Make a repeated mistake impossible instead of adding another rule. | Lauren Tan's pstack `correct` |
-| `writing-plans` | Restate the objectives, ask what's undecided and agree measurable success criteria, then simplify and confirm the design, then a step plan, or a decision map for foggy multi-session efforts. | obra/superpowers (skills/writing-plans), pstack, mattpocock/skills (wayfinder) and ponytail (the reuse ladder) |
+| `writing-plans` | Restate the objectives, ask what's undecided and agree measurable success criteria, then simplify and confirm the design, then a step plan, or a decision map for foggy multi-session efforts. | obra/superpowers (skills/writing-plans, skills/brainstorming), pstack, mattpocock/skills (wayfinder, grilling) and ponytail (the reuse ladder) |
 | `execute-plan` | Carry out a plan or long effort to completion, task by task, keeping it moving across turns and wakes without prodding. | obra/superpowers (skills/executing-plans, skills/subagent-driven-development) and cursor/plugins (pstack/skills/principle-sequence-verifiable-units) |
 | `to-tickets` | Split a plan, spec or conversation into end-to-end tickets with blockers, in the issue tracker. | mattpocock/skills (skills/engineering/to-tickets, skills/engineering/to-spec) |
 | `how-why` | Explain how code works and why it was built that way, with file:line references and the commit and PR record. | cursor/plugins (pstack/skills/how, pstack/skills/why) |
@@ -79,7 +79,9 @@ links each skill into the agents you name, such as Claude Code:
 npx skills add herzo175/herzo-stack -g -s '*' -a claude-code -a codex
 ```
 
-Update with `npx skills update -g -y`; re-run `add` to pick up skills added later. This is the
+Update with `npx skills update -g -y`; re-run `add` to pick up skills added later. Upgrading
+from 0.3.x: `grill` and `tdd` merged into `writing-plans` and `debugging`, so remove the
+old copies with `npx skills remove -g grill tdd`. This is the
 route the author uses, so one install covers both Claude Code and Codex.
 
 ### From a clone, while editing

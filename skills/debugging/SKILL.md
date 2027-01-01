@@ -1,6 +1,6 @@
 ---
 name: debugging
-description: "Find the cause of a bug with a reproducing loop before changing code. Use this whenever a test fails, a command or pipeline errors, output is wrong, something is flaky or slow, or a fix didn't work, even if the cause looks obvious. Reproduce it on the source data first and show the fix turns that reproduction green before announcing or shipping it. Run the investigation in a fresh-context subagent. Shift left: before fixing, question whether the check, limit or step that failed should exist, and stop patching an area that keeps breaking. Don't patch symptoms, raise limits or add retries before running it. Turn the reproduction into a failing regression test when a cheap seam exists."
+description: "Find the cause of a bug with a reproducing loop before changing code. Use this whenever a test fails, a command or pipeline errors, output is wrong, something is flaky or slow, or a fix didn't work, even if the cause looks obvious. Reproduce it on the source data first and show the fix turns that reproduction green before announcing or shipping it. Run the investigation in a fresh-context subagent. Shift left: before fixing, question whether the check, limit or step that failed should exist, and stop patching an area that keeps breaking. Don't patch symptoms, raise limits or add retries before running it. Turn the reproduction into a failing regression test when a cheap seam exists, and use it whenever a regression test is asked for."
 ---
 
 # Debugging
@@ -107,13 +107,14 @@ limit that should exist is configurable at runtime, never hard-coded.
 **Regression test.** Turn the shrunk repro into a test at the narrowest seam the
 repository already uses: the smallest test that would have caught the bug,
 asserting what callers observe. Run it before the fix and see it fail for the
-intended reason, then make the smallest change that passes it and re-run nearby
+intended reason (if it passes or fails for another reason, fix the test first), then make the smallest change that passes it and re-run nearby
 tests. Prefer no new test over a bad one (mocks, implementation strings, timing
 or global state, broad harness setup); use the closest executable check instead
 and say so. In a pre-launch project (its AGENTS.md or the user says nothing
 depends on it yet), don't build out suites: new non-trivial logic (a branch, a
 parser, money, security, data writes, a bug fix) gets one small test or an
-assert-based self-check. Never change a test to match a wrong implementation or
+assert-based self-check: one good test, not coverage, and none for trivial
+changes. Never change a test to match a wrong implementation or
 weaken an assertion to make it pass.
 
 When the right fix changes something the user set (drop a check, loosen a cap,

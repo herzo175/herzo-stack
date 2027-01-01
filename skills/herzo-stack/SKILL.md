@@ -20,12 +20,12 @@ next step.
    yourself, and try every change locally on real data. Before changing stored
    data, auth or a contract others depend on, use `blast-radius`; in unfamiliar
    code, `how-why`.
-3. **When something breaks**, use `debugging`: shift left to the cause,
+3. **When something breaks**, use `debugging` (a bug report starts here): shift left to the cause,
    reproduce it on real data, and turn the reproduction into a regression test.
    Check any number with `measure` before acting on it.
-4. **Before calling it done**, tidy your diff with `simplify-diff`, have
-   `second-opinion` review it against the user's requests, and run the
-   completeness audit in `execute-plan`.
+4. **Before calling it done**, tidy your diff with `simplify-diff` and run the
+   completeness audit in `execute-plan`; for risky or hard-to-undo changes, have
+   `second-opinion` try to break it first.
 5. **Report** plainly with `deslop`; leave a `handoff` if another session will
    continue.
 

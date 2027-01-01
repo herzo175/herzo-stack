@@ -1,6 +1,6 @@
 ---
 name: writing-plans
-description: "Understand, design and plan a change before building it, at the right scale. Use this whenever the user brings a new idea, feature or change, the work touches several files, steps or systems, the user asks for an architecture, data model, rewrite or plan, or says \"grill me\", before editing code, even if the design seems obvious. It starts by restating the objectives, asking what you can't decide and agreeing measurable success criteria with the user. Also use it when the destination is clear but the route isn't, or planning would take more than one session (a greenfield project, a large migration, a redesign), instead of one big upfront plan."
+description: "Understand, design and plan a change before building it, at the right scale. Use this whenever the user brings a new idea, feature or change beyond a one-file tweak, the work touches several files, steps or systems, the user asks for an architecture, data model, rewrite or plan, or says \"grill me\", before editing code, even if the design seems obvious. It starts by restating the objectives, asking what you can't decide and agreeing measurable success criteria with the user. Also use it when the destination is clear but the route isn't, or planning would take more than one session (a greenfield project, a large migration, a redesign), instead of one big upfront plan."
 ---
 
 # Plan
@@ -12,8 +12,9 @@ done. Use existing context and keep settled decisions.
 
 1. **Restate the objectives** in a few lines, in the user's terms: the outcome,
    who it's for and what's out of scope.
-2. **Ask what you can't decide.** Map the open decisions, including how to carry
-   out the work (scope, pace, what's off limits, how often to check in). Ask
+2. **Ask what you can't decide.** Map the open decisions. Where it's unclear,
+   include how to carry out the work (scope, pace, what's off limits, how often
+   to check in); the user's answer there overrides `execute-plan`'s defaults. Ask
    every question whose prerequisites are settled in one numbered round, each
    with your recommended answer, worded so "yes" accepts it:
 
@@ -22,19 +23,24 @@ done. Use existing context and keep settled decisions.
    Recommended: <answer>, because <reason>
    ```
 
-   Keep each question short. Facts from the code, docs or environment are your
-   job: look them up instead of asking. Ask the next round only once answers
+   Add the options when there are a few. Keep each question short; long
+   questions tire the user and hide why you're asking. Facts from the code, docs
+   or environment are your job: look them up (a subagent for anything beyond a
+   command or two) instead of asking. Ask the next round only once answers
    open new decisions; never ask a question whose answer depends on an
    unanswered one.
 3. **Propose measurable success criteria.** For each objective, what will be
    true and how it's checked: a command and its expected output, a live check,
    a number on real data. Not "works well", and no invented targets; tie each
    number to a reason the user would recognize.
-4. **Confirm** the objectives, answers and criteria with the user in one message
+4. **Confirm** the objectives, criteria and first question round in one message
    before designing. They become the request checklist in `execute-plan`.
 
 For a small, clear ask, one restated line with its check and "confirm?" is
-enough; don't run a questionnaire.
+enough, and that confirmation also covers the sketch; don't run a
+questionnaire. If the user already gave the objectives and checks, or asked you
+to proceed without checking in (or nobody is watching, as in an automation),
+restate them in your first message and continue.
 
 ## Pick the mode
 
@@ -212,5 +218,6 @@ destination to Out of scope. One decision per session, then stop.
 
 Adapted from obra/superpowers (skills/writing-plans), cursor/plugins
 (pstack/skills/principle-sequence-verifiable-units), mattpocock/skills
-(skills/engineering/wayfinder) and DietrichGebert/ponytail (the reuse ladder), with the complaints in https://www.aihero.dev/skills-wayfinder
+(skills/engineering/wayfinder, skills/productivity/grilling), obra/superpowers
+(skills/brainstorming) and DietrichGebert/ponytail (the reuse ladder), with the complaints in https://www.aihero.dev/skills-wayfinder
 addressed (MIT; see UPSTREAM_LICENSE).
